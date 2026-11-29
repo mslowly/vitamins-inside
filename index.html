@@ -109,6 +109,13 @@
   .searchbox input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 16px Inter, sans-serif; padding: 9px 4px; outline: none; }
   .searchbtn { border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; width: 34px; height: 34px; font-size: 15px; cursor: pointer; flex: none; }
   .noresults { color: var(--muted); margin: 8px 0 20px; }
+  .contactbtn { display: inline-grid; place-items: center; text-decoration: none; }
+  .contact { padding-top: 8px; padding-bottom: 48px; }
+  .contact-card { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; background: var(--soft); border-radius: 22px; padding: 24px 26px; }
+  .contact-card h2 { font-size: clamp(24px, 3.5vw, 32px); margin-bottom: 6px; }
+  .contact-card p { margin: 0; color: var(--muted); max-width: 46ch; }
+  .contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .contact-actions .addr { font-size: 14px; color: var(--muted); user-select: all; }
   .chipsep { width: 1px; align-self: stretch; background: var(--line); margin: 2px 4px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
   .card { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 0; overflow: hidden; cursor: pointer; font: inherit; color: inherit; transition: transform .15s, box-shadow .15s; }
@@ -154,6 +161,7 @@
   <a class="brand" href="#"><span class="logo">V+</span><b>Vitamins Inside</b></a>
   <div class="topright">
     <button class="searchbtn" id="searchBtn" aria-label="Search lessons" title="Search">🔍</button>
+    <a class="searchbtn contactbtn" href="#contact" aria-label="Contact me" title="Contact me">✉️</a>
     <button class="todaybtn" id="todayBtn">☀️ Today's lesson</button>
     <a class="corner" href="https://www.pm-international.com/de/en-us/home?TP=22398879" target="_blank" rel="noopener">Margaret's FitLine page ↗</a>
   </div>
@@ -216,6 +224,19 @@
     <div class="chips" id="chips"></div>
     <p class="noresults" id="noresults" hidden>No lessons found. Try another word, like a food (carrot), a body part (eyes) or a feeling (sleep).</p>
     <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap contact" id="contact">
+    <div class="contact-card">
+      <div>
+        <h2>Contact me</h2>
+        <p>Questions about a lesson, or an idea for a new one? I'd love to hear from you.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn" href="mailto:info@wanetlab.ca?subject=Vitamins%20Inside">✉️ Email me</a>
+        <span class="addr">info@wanetlab.ca</span>
+      </div>
+    </div>
   </section>
 
   <section class="wrap note">
