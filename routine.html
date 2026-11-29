@@ -127,6 +127,11 @@
   .stamp { position: absolute; right: -10px; top: -16px; width: 96px; height: 96px; border-radius: 50%; border: 3px dashed #c8643b; color: #c8643b; display: grid; place-items: center; text-align: center; font: 11px/1.2 Inter, sans-serif; letter-spacing: .08em; transform: rotate(-14deg); animation: stamp 4s ease-in-out infinite; }
   .stamp strong { font: 14px "Archivo Black", sans-serif; letter-spacing: .04em; }
   @keyframes stamp { 0%, 80%, 100% { transform: rotate(-14deg) scale(1); } 86% { transform: rotate(-14deg) scale(1.12); } }
+  .nick { display: block; font: 600 13px Inter, sans-serif; color: var(--c); margin-top: 4px; letter-spacing: .02em; }
+  .inside { display: flex; flex-wrap: wrap; gap: 6px; }
+  .inside span { background: var(--soft); border-radius: 999px; padding: 4px 10px; font-size: 12.5px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 20px; }
+  .facts span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; }
   .cardtop { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
   .card { transition: transform .2s, box-shadow .2s; }
   .card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 14px 30px rgba(0,0,0,.08); }
@@ -163,13 +168,13 @@
             <div class="glass" style="--c:var(--orange);--d:0s"><b></b><s></s><s></s><s></s></div>
             <div class="glass" style="--c:var(--berry);--d:.4s"><b></b><s></s><s></s><s></s></div>
           </div>
-          <div class="cap"><span class="when"><em>☀️</em> Morning</span><small>Basics + Activize</small></div>
+          <div class="cap"><span class="when"><em>☀️</em> Morning</span><small>大白 Basics + 小红 Activize</small></div>
         </div>
         <div class="group evening">
           <div class="cups" aria-hidden="true">
             <div class="glass" style="--c:var(--citrus);--d:.8s"><b></b><s></s><s></s><s></s></div>
           </div>
-          <div class="cap"><span class="when"><em>🌙</em> Evening</span><small>Restorate</small></div>
+          <div class="cap"><span class="when"><em>🌙</em> Evening</span><small>小白 Restorate</small></div>
         </div>
       </div>
     </div>
@@ -193,11 +198,16 @@
       <h2>What I take</h2>
       <p>Each one is authorized for sale by Health Canada. The wording under "Health Canada says" comes from each product's licence.</p>
     </div>
+    <div class="facts">
+      <span>🇩🇪 Made in Germany</span><span>🥤 A powder you mix with water</span><span>📦 Basics &amp; Restorate: 30 sachets per box</span>
+    </div>
     <div class="drinks">
       <article class="card" style="--c:var(--orange)">
         <div class="when">Morning</div>
-        <div class="cardtop"><h3>Basics</h3><div class="glass mini" aria-hidden="true"><b></b><s></s><s></s></div></div>
-        <p class="what">An orange-flavoured vitamin drink. It also has plant extracts such as acerola cherry and grape seed.</p>
+        <div class="cardtop"><h3>Basics <span class="nick">大白 · Big White</span></h3><div class="glass mini" aria-hidden="true"><b></b><s></s><s></s></div></div>
+        <p class="what">An orange-flavoured morning drink made with fruit, vegetables and fibre.</p>
+        <div class="label">What's inside</div>
+        <div class="inside"><span>🥦 Broccoli</span><span>🥬 Spinach</span><span>🥕 Carrots</span><span>🍅 Tomato</span><span>🥗 White cabbage</span><span>🍒 Acerola cherry</span><span>🍇 Grape seed</span><span>🍵 Green tea</span><span>🌾 Oat &amp; pea fibre</span><span>🦠 Lactic acid cultures</span><span>✨ Enzymes</span><span>💊 Vitamins A, C, E</span><span>⚪ Selenium</span></div>
         <div class="label">Health Canada says</div>
         <ul><li>Multi-vitamin supplement.</li><li>Helps to maintain immune function.</li></ul>
         <div class="foot">
@@ -206,8 +216,10 @@
       </article>
       <article class="card" style="--c:var(--berry)">
         <div class="when">Morning</div>
-        <div class="cardtop"><h3>Activize Oxyplus</h3><div class="glass mini" aria-hidden="true"><b></b><s></s><s></s></div></div>
-        <p class="what">A drink with B vitamins and vitamin C, flavoured with ginger and guarana.</p>
+        <div class="cardtop"><h3>Activize Oxyplus <span class="nick">小红 · Little Red</span></h3><div class="glass mini" aria-hidden="true"><b></b><s></s><s></s></div></div>
+        <p class="what">A blackcurrant-flavoured morning drink with B vitamins.</p>
+        <div class="label">What's inside</div>
+        <div class="inside"><span>🔋 Vitamins B1, B2, B3, B5</span><span>🔋 B6, B7, B9, B12</span><span>🍊 Vitamin C</span><span>🟣 Beetroot</span><span>🌰 Guarana</span><span>🫚 Ginger</span><span>🌊 Seaweed (algae)</span></div>
         <div class="label">Health Canada says</div>
         <ul><li>Helps in energy metabolism.</li><li>Source of antioxidants.</li></ul>
         <div class="note">Contains a little caffeine (10 mg per serving), so I take it in the morning.</div>
@@ -217,8 +229,10 @@
       </article>
       <article class="card" style="--c:var(--citrus)">
         <div class="when">Evening</div>
-        <div class="cardtop"><h3>Restorate Citrus</h3><div class="glass mini" aria-hidden="true"><b></b><s></s><s></s></div></div>
-        <p class="what">A citrus mineral drink with calcium, magnesium, zinc, iron and more.</p>
+        <div class="cardtop"><h3>Restorate Citrus <span class="nick">小白 · Little White</span></h3><div class="glass mini" aria-hidden="true"><b></b><s></s><s></s></div></div>
+        <p class="what">A lemony evening drink full of minerals.</p>
+        <div class="label">What's inside</div>
+        <div class="inside"><span>🦴 Calcium</span><span>💪 Magnesium</span><span>🍌 Potassium</span><span>⚪ Zinc</span><span>🩸 Iron</span><span>⚪ Selenium</span><span>🔶 Copper</span><span>⚪ Manganese</span><span>⚪ Chromium</span><span>☀️ Vitamin D</span></div>
         <div class="label">Health Canada says</div>
         <ul><li>Source of electrolytes for the maintenance of good health.</li><li>Helps to maintain normal muscle function.</li></ul>
         <div class="foot">
