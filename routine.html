@@ -73,6 +73,12 @@
   .shop h2 { font-size: clamp(26px, 4vw, 36px); }
   .shop p { color: var(--muted); max-width: 52ch; margin: 12px auto 22px; }
   .shop .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .wechat { display: flex; align-items: center; gap: 18px; text-align: left; max-width: 520px; margin: 26px auto 0; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; }
+  .wechat img { width: 120px; height: 120px; border-radius: 10px; background: #fff; padding: 6px; flex: none; image-rendering: pixelated; }
+  .wechat b { font-size: 16px; }
+  .wechat p { margin: 4px 0 10px; font-size: 14px; color: var(--muted); max-width: none; }
+  .wechat .btn { padding: 8px 16px; font-size: 14px; }
+  @media (max-width: 480px) { .wechat { flex-direction: column; text-align: center; } }
   .disclose { max-width: 600px; margin: 22px auto 0; font-size: 13.5px; color: var(--muted); }
 
   footer { border-top: 1px solid var(--line); padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size: 12.5px; }
@@ -217,6 +223,14 @@
       <div class="btns">
         <a class="btn" href="https://www.pm-international.com/de/en-us/home?TP=22398879" target="_blank" rel="noopener">Visit my FitLine shop ↗</a>
         <a class="btn ghost" href="mailto:info@wanetlab.ca?subject=FitLine%20question">✉️ Ask me first</a>
+      </div>
+      <div class="wechat">
+        <img src="wechat-qr.png" alt="QR code to add me on WeChat" width="140" height="140">
+        <div>
+          <b>💬 微信 WeChat</b>
+          <p>Scan the code to message me on WeChat, or tap the button on your phone.</p>
+          <a class="btn ghost" href="https://u.wechat.com/kP8vfkAdEayxgCB16cWIywM?s=2" target="_blank" rel="noopener">Open WeChat</a>
+        </div>
       </div>
       <p class="disclose">I'm an independent FitLine distributor. If you order through my link, I may earn a commission. You never need to buy anything to ask a question or to use the lessons.</p>
     </div>
