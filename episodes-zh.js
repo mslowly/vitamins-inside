@@ -3,7 +3,7 @@
 // h = Health Canada wording (our translation), v = the three voice lines (short enough to fit the cartoon).
 export const AREAS_ZH = { Eyes: '眼睛', Energy: '能量', Blood: '血液', Heart: '心脏', Immune: '免疫', Bones: '骨骼', Antioxidant: '抗氧化',
   Muscles: '肌肉', Skin: '皮肤', Thyroid: '甲状腺', Gut: '肠胃', Liver: '肝脏', Joints: '关节', Calm: '放松', Brain: '大脑',
-  All: '全部', Vitamins: '维生素', Minerals: '矿物质', Other: '其他' };
+  FitLine: 'FitLine', All: '全部', Vitamins: '维生素', Minerals: '矿物质', Other: '其他' };
 
 const AOX = '提供抗氧化物，帮助保护细胞免受自由基造成的氧化损伤。';
 const AOX_V = '它是抗氧化物，帮助保护你的细胞。';
@@ -365,4 +365,16 @@ export const ZH = {
     p: '海带是海里的一种褐色海藻，是碘的天然来源。',
     h: ['有助于甲状腺的功能。'],
     v: ['海带。海里的褐色海藻。', '它帮助甲状腺做好工作。', '海洋的力量！'] },
+  'fitline-basics': { t: '大白', ct: '免疫功能', ce: '早上好！', f: ['西兰花', '菠菜', '胡萝卜'],
+    p: '大白就是 FitLine Basics，一款橙子口味的早晨饮品。它是多种维生素补充，用水果、蔬菜、膳食纤维和乳酸菌制成。',
+    h: ['多种维生素补充。', '帮助维持免疫功能。', '有助于胶原蛋白形成，维持骨骼、软骨、牙齿和牙龈健康。'],
+    v: ['大白，一杯有水果、蔬菜和纤维的早晨饮品。', '它是多种维生素，帮助维持免疫功能。', '早上好！'] },
+  'fitline-activize': { t: '小红', ct: '能量', ce: '充电！', f: ['甜菜根', '姜', '黑加仑口味'],
+    p: '小红就是 FitLine Activize Oxyplus，一款黑加仑口味的早晨饮品。含 B 族维生素、维生素 C、甜菜根和瓜拉纳，还有少量咖啡因（每份 10 毫克）。',
+    h: ['有助于能量代谢。', '帮助能量的产生。', '抗氧化物的来源。'],
+    v: ['小红，一杯有B族维生素的莓果早晨饮品。', '它有助于身体的能量代谢。', '充电！'] },
+  'fitline-restorate': { t: '小白', ct: '肌肉', ce: '晚安！', f: ['钾', '镁', '钙'],
+    p: '小白就是 FitLine Restorate Citrus，一款柠檬口味的晚间饮品，富含钙、镁、锌、铁等矿物质，还有维生素 D。',
+    h: ['帮助维持正常肌肉功能。', '有助于骨骼和牙齿的发育与维持。', '帮助维持健康的头发、指甲和皮肤。', '电解质的来源，有助于维持健康。'],
+    v: ['小白，一杯富含矿物质的柠檬晚间饮品。', '它帮助维持正常的肌肉功能。', '晚安！'] },
 };

@@ -48,8 +48,8 @@
   .corner { font-size: 12.5px; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
   .corner:hover { color: var(--ink); }
   .topright { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-  .langsw { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
-  .langsw button { white-space: nowrap; border: 0; background: transparent; color: var(--muted); font: 700 13px Inter, sans-serif; padding: 6px 11px; cursor: pointer; }
+  .langsw { display: inline-flex; border: 1.5px solid #7e57c2; border-radius: 999px; overflow: hidden; background: #7e57c2; }
+  .langsw button { white-space: nowrap; border: 0; background: transparent; color: #fff; font: 700 13px/1 Inter, "PingFang SC", sans-serif; min-width: 46px; padding: 8px 0; text-align: center; cursor: pointer; }
   .langsw button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
   .langsw button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
   :root[data-lang="zh"] body { font-family: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; }
@@ -91,6 +91,8 @@
   .info .ep { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
   .info h1 { font-size: clamp(36px, 5vw, 56px); margin: 6px 0 4px; }
   .tag { display: inline-flex; align-items: center; gap: 6px; background: var(--soft); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; }
+  .prodnote { font-size: 14px; color: var(--muted); margin: -10px 0 20px; max-width: 52ch; }
+  .prodnote a { color: var(--accent); font-weight: 600; }
   .plain { font-size: 19px; color: var(--ink); margin: 18px 0 22px; max-width: 52ch; }
   .box { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; }
   .box h3 { font: 600 12px/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
@@ -235,6 +237,7 @@
       <h1 id="i-title"></h1>
       <span class="tag" id="i-area"></span>
       <p class="plain" id="i-plain"></p>
+      <p class="prodnote" id="i-prodnote" hidden></p>
       <div class="foodrow"><span class="label" id="t-findin">Find it in</span><div class="foods" id="i-foods"></div></div>
       <details class="more" id="more">
         <summary id="t-more">Learn more <span>Health Canada wording &amp; sources</span></summary>
@@ -281,9 +284,9 @@
 </footer>
 
 <script type="module">
-import { createPlayer } from './engine.js?v=zh1';
-import { EPISODES, AREAS } from './episodes.js?v=zh1';
-import { ZH, AREAS_ZH } from './episodes-zh.js?v=zh1';
+import { createPlayer } from './engine.js?v=fl2';
+import { EPISODES, AREAS } from './episodes.js?v=fl2';
+import { ZH, AREAS_ZH } from './episodes-zh.js?v=fl2';
 
 // ---------- language ----------
 const ZHL = document.documentElement.dataset.lang === 'zh';
@@ -313,7 +316,7 @@ EPISODES.forEach(e => {
   Object.assign(e, { lang: 'zh', title: z.t, captionTarget: z.ct, captionEnd: z.ce, foodNames: z.f, plain: z.p, points: z.h,
     voice: e.voice.map(([t], i) => [t, z.v[i] || '']) });
   if (!KEEP_SHORT.test(e.short)) { const n = z.t.replace(/^[A-Za-zα-ω]+-/, ''); e.short = n.length <= 5 ? n : n.slice(0, 3); e.shortLen = e.short.length; }
-  e.sources = e.sources.map(s => ({ url: s.url, label: /^Health Canada licence/.test(s.label) ? s.label.replace('Health Canada licence', '加拿大卫生部许可')
+  e.sources = e.sources.map(s => ({ url: s.url, label: s.url === 'routine.html' ? '我的日常：FitLine 饮品' : /^Health Canada licence/.test(s.label) ? s.label.replace('Health Canada licence', '加拿大卫生部许可')
     : /NCCIH/.test(s.label) ? `美国国家补充与综合健康中心：${z.t}` : `美国国立卫生研究院资料：${z.t}` }));
 });
 const areaName = a => ZHL ? (AREAS_ZH[a] || a) : a;
@@ -356,8 +359,8 @@ const searchText = e => [e.title, e.title.replace(/\s/g, ''), e.titleEn, e.short
 const PLANNED = [];  // all planned lessons are done; add ideas here as ['Title', 'Area']
 // what kind of nutrient each lesson is about (for the Vitamins / Minerals filter)
 const MINERALS = new Set(['calcium', 'iron', 'magnesium', 'zinc', 'selenium', 'iodine', 'copper', 'manganese', 'chromium', 'phosphorus', 'potassium', 'silica']);
-const kindOf = e => MINERALS.has(e.id) ? 'Minerals' : (e.id.startsWith('vitamin-') || e.id === 'folate' || e.id === 'biotin') ? 'Vitamins' : 'Other';
-const KINDS = ['Vitamins', 'Minerals', 'Other'];
+const kindOf = e => e.product ? 'FitLine' : MINERALS.has(e.id) ? 'Minerals' : (e.id.startsWith('vitamin-') || e.id === 'folate' || e.id === 'biotin') ? 'Vitamins' : 'Other';
+const KINDS = ['Vitamins', 'Minerals', 'Other', 'FitLine'];
 
 function show(i, autoplay = true, isTodayPick = false) {
   current = (i + EPISODES.length) % EPISODES.length;
@@ -370,16 +373,21 @@ function show(i, autoplay = true, isTodayPick = false) {
   $('i-title').textContent = e.title;
   $('i-area').textContent = `${e.emoji} ${e.areaLabel}`;
   $('i-plain').textContent = e.plain;
+  $('i-prodnote').hidden = !e.product;
+  $('i-prodnote').innerHTML = ZHL ? '我是独立的 FitLine 经销商，这是我每天喝的饮品。<a href="routine.html">看看我的日常 →</a>'
+    : "I'm an independent FitLine distributor, and this is one of the drinks I take every day. <a href=\"routine.html\">See my daily routine →</a>";
+  $('t-findin').textContent = e.product ? (ZHL ? '里面有什么' : "What's inside") : (ZHL ? '哪些食物里有' : 'Find it in');
+  $('t-findin2').textContent = e.product ? (ZHL ? '里面有什么' : "What's inside") : (ZHL ? '食物来源' : 'Find it in');
   $('i-points').innerHTML = e.points.map(p => `<li>${p}</li>`).join('');
   $('i-foods').innerHTML = e.foodNames.map((n, k) => `<span>${e.foodEmoji[k]} ${n}</span>`).join('');
   $('more').open = false;
-  $('i-sources').innerHTML = e.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a>`).join('');
+  $('i-sources').innerHTML = e.sources.map(s => s.url === 'routine.html' ? `<a href="routine.html">${s.label} →</a>` : `<a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a>`).join('');
   document.querySelectorAll('.card[data-i]').forEach(c => c.classList.toggle('now', +c.dataset.i === current));
   if (autoplay) setTimeout(() => player.play(), 300);
 }
 
 const CHIP_COLORS = {
-  All: '#3d342c', Vitamins: '#ff7a1a', Minerals: '#1f9bb3', Other: '#5aa646',
+  All: '#3d342c', Vitamins: '#ff7a1a', Minerals: '#1f9bb3', Other: '#5aa646', FitLine: '#d2435a',
   Eyes: '#f08a24', Energy: '#e6a100', Blood: '#e0344a', Heart: '#ff4d8d', Immune: '#2bb3cc', Bones: '#7d8fa3',
   Antioxidant: '#8e6cff', Muscles: '#3f7bea', Skin: '#f2709c', Thyroid: '#3b97d3', Gut: '#3fb878', Liver: '#d4553d',
   Joints: '#e09a00', Calm: '#7e57c2', Brain: '#a8b51f' };
