@@ -403,9 +403,10 @@ export function createPlayer(ui) {
     armLFrames = [[0, REST_L], [6.8, REST_L], ...(flexes ? [[7.5, FLEX_L], [9.8, FLEX_L], [10.5, REST_L]] : [[10.5, REST_L]]), [11.2, REST_L], [11.6, CHEER_L], [13.0, CHEER_L], [13.6, REST_L]];
     const surface = fx === 'skin' || fx === 'immune' || fx === 'eyes' || fx === 'sleep' || fx === 'brain';
     xrayFrames = surface ? [[0, 0], [3.6, 0], [4.2, 1], [6.2, 1], [6.9, 0]] : [[0, 0], [3.6, 0], [4.2, 1], [10.4, 1], [11.1, 0]];
-    captions = [[.2, ep.title.toUpperCase()], [1.9, 'YUM!'], [3.7, 'INSIDE'], [6.6, ep.captionTarget], [11.3, ep.captionEnd], [13, '']];
+    const zh = ep.lang === 'zh';
+    captions = [[.2, ep.title.toUpperCase()], [1.9, zh ? '好吃！' : 'YUM!'], [3.7, zh ? '进入身体' : 'INSIDE'], [6.6, ep.captionTarget], [11.3, ep.captionEnd], [13, '']];
     endcard.querySelector('[data-title]').textContent = ep.title;
-    endcard.querySelector('[data-area]').textContent = ep.area;
+    endcard.querySelector('[data-area]').textContent = ep.areaLabel || ep.area;
     endcard.querySelector('[data-foods]').textContent = ep.foodEmoji.join('  ');
     lastCaption = null;
     if ('speechSynthesis' in window) speechSynthesis.cancel();
@@ -634,8 +635,11 @@ export function createPlayer(ui) {
   let soundOn = true, unlocked = false, voice = null;
   function pickVoice() {
     if (!canSpeak) return null;
-    const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
-    for (const n of ['Samantha', 'Karen', 'Moira', 'Tessa', 'Google UK English Female', 'Google US English', 'Microsoft Jenny', 'Microsoft Aria'])
+    const zh = document.documentElement.lang.startsWith('zh');
+    const vs = speechSynthesis.getVoices().filter(v => zh ? /^zh[-_]?(CN|Hans)?/i.test(v.lang) && !/HK|TW/i.test(v.lang) : /^en/i.test(v.lang));
+    const names = zh ? ['Tingting', 'Lili', 'Google 普通话', 'Microsoft Xiaoxiao', 'Microsoft Huihui']
+      : ['Samantha', 'Karen', 'Moira', 'Tessa', 'Google UK English Female', 'Google US English', 'Microsoft Jenny', 'Microsoft Aria'];
+    for (const n of names)
       { const v = vs.find(v => v.name.includes(n)); if (v) return v; }
     return vs.find(v => /female/i.test(v.name)) || vs[0] || null;
   }
@@ -644,7 +648,7 @@ export function createPlayer(ui) {
     if (!canSpeak || !soundOn || !unlocked) return;
     const u = new SpeechSynthesisUtterance(text);
     if (voice) u.voice = voice;
-    u.lang = voice?.lang || 'en-US'; u.rate = 1; u.pitch = 1.1;
+    u.lang = voice?.lang || (document.documentElement.lang.startsWith('zh') ? 'zh-CN' : 'en-US'); u.rate = 1; u.pitch = 1.1;
     speechSynthesis.speak(u);
   }
   // Recorded voice: voicepacks/<lesson-id>.json holds that lesson's clips ({"1": dataURL, ...}).
@@ -653,10 +657,12 @@ export function createPlayer(ui) {
   const voiceEl = new Audio(); voiceEl.preload = 'auto';
   const packs = new Map();
   let pack = null;
+  // Chinese lessons use voicepacks-zh/ (the device's Chinese voice reads them until those exist)
+  const packDir = () => document.documentElement.lang.startsWith('zh') ? 'voicepacks-zh' : 'voicepacks';
   function loadPack(id) {
     // packs embedded in the page (claude.ai preview) come first; a real website fetches them one by one
-    if (!packs.has(id)) packs.set(id, window.__PACKS && window.__PACKS[id] ? Promise.resolve(window.__PACKS[id])
-      : fetch(`voicepacks/${id}.json`).then(r => r.ok ? r.json() : null).catch(() => null));
+    if (!packs.has(id)) packs.set(id, packDir() === 'voicepacks' && window.__PACKS && window.__PACKS[id] ? Promise.resolve(window.__PACKS[id])
+      : fetch(`${packDir()}/${id}.json`).then(r => r.ok ? r.json() : null).catch(() => null));
     return packs.get(id);
   }
   function fetchVoice() {
@@ -682,7 +688,8 @@ export function createPlayer(ui) {
   function setSound(on) { soundOn = on; if (!on) hush(); }
 
   let t = 0, playing = false, last = null;
-  const setBtn = () => playBtn.textContent = playing ? '❚❚ Pause' : (t >= DURATION ? '↺ Replay' : '▶ Play');
+  const ZHB = document.documentElement.lang.startsWith('zh');
+  const setBtn = () => playBtn.textContent = playing ? (ZHB ? '❚❚ 暂停' : '❚❚ Pause') : (t >= DURATION ? (ZHB ? '↺ 重播' : '↺ Replay') : (ZHB ? '▶ 播放' : '▶ Play'));
   function loop(ts) {
     if (playing && last !== null) {
       const prev = t;

@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Vitamins Inside: short animated lessons about vitamins, minerals and natural health products, with sources. A Wanet Lab app.">
 <title>Vitamins Inside</title>
+<script>
+  // EN | 中文 (shared with the routine page): saved choice, else the device language
+  (function () { var l = null; try { l = localStorage.getItem('vi-lang'); } catch (e) {}
+    if (l !== 'zh' && l !== 'en') l = (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+    document.documentElement.lang = l === 'zh' ? 'zh-Hans' : 'en'; document.documentElement.dataset.lang = l; })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -42,6 +48,11 @@
   .corner { font-size: 12.5px; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
   .corner:hover { color: var(--ink); }
   .topright { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .langsw { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+  .langsw button { white-space: nowrap; border: 0; background: transparent; color: var(--muted); font: 700 13px Inter, sans-serif; padding: 6px 11px; cursor: pointer; }
+  .langsw button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  .langsw button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  :root[data-lang="zh"] body { font-family: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; }
   .todaybtn { border: 0; background: var(--accent); color: var(--accent-ink); font: 600 13px Inter, sans-serif; padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
   .todaybtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
@@ -189,8 +200,9 @@
 <header class="wrap top">
   <a class="brand" href="#"><span class="logo">V+</span><b>Vitamins Inside</b></a>
   <div class="topright">
+    <div class="langsw" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button></div>
     <button class="searchbtn" id="searchBtn" aria-label="Search lessons" title="Search">🔍</button>
-    <a class="discover" href="routine.html"><span class="gift" aria-hidden="true">🎁</span> Discover more<span class="spark" aria-hidden="true">✨</span></a>
+    <a class="discover" href="routine.html"><span class="gift" aria-hidden="true">🎁</span> <span id="t-discover">Discover more</span><span class="spark" aria-hidden="true">✨</span></a>
     <button class="todaybtn" id="todayBtn">☀️ Today's lesson</button>
   </div>
 </header>
@@ -207,7 +219,7 @@
         <div class="endcard" id="endcard">
           <div class="t" data-title></div>
           <div class="a" data-area></div>
-          <div class="f"><small>Find it in</small><span data-foods></span></div>
+          <div class="f"><small id="t-findin2">Find it in</small><span data-foods></span></div>
         </div>
       </div>
       <div class="controls">
@@ -223,13 +235,13 @@
       <h1 id="i-title"></h1>
       <span class="tag" id="i-area"></span>
       <p class="plain" id="i-plain"></p>
-      <div class="foodrow"><span class="label">Find it in</span><div class="foods" id="i-foods"></div></div>
+      <div class="foodrow"><span class="label" id="t-findin">Find it in</span><div class="foods" id="i-foods"></div></div>
       <details class="more" id="more">
-        <summary>Learn more <span>Health Canada wording &amp; sources</span></summary>
+        <summary id="t-more">Learn more <span>Health Canada wording &amp; sources</span></summary>
         <div class="more-body">
-          <h3>What Health Canada says it does</h3>
+          <h3 id="t-hc">What Health Canada says it does</h3>
           <ul id="i-points"></ul>
-          <h3>Sources</h3>
+          <h3 id="t-sources">Sources</h3>
           <div class="sources" id="i-sources"></div>
         </div>
       </details>
@@ -243,8 +255,8 @@
   <section class="wrap library" id="library">
     <div class="head">
       <div>
-        <h2>All lessons</h2>
-        <p>Short cartoons about vitamins, minerals and how they help your body. All 13 vitamins are here, and new lessons are added regularly.</p>
+        <h2 id="t-all">All lessons</h2>
+        <p id="t-allp">Short cartoons about vitamins, minerals and how they help your body. All 13 vitamins are here, and new lessons are added regularly.</p>
       </div>
     </div>
     <div class="searchbox">
@@ -256,7 +268,7 @@
     <div class="grid" id="grid"></div>
   </section>
 
-  <section class="wrap note">
+  <section class="wrap note" id="t-notes">
     <div><b>Made to be simple</b>The glowing body is a cartoon that helps explain an idea. It isn't a medical image.</div>
     <div><b>Real sources</b>Each lesson uses Health Canada's approved wording and links to where it comes from.</div>
     <div><b>Food first</b>A balanced diet is the best source. For your own health questions, ask your doctor or pharmacist.</div>
@@ -264,13 +276,57 @@
 </main>
 
 <footer class="wrap">
-  <p>Vitamins Inside is general education, not medical advice. Read and follow product labels, and talk to a healthcare professional before starting any supplement, especially if you are pregnant, nursing, taking medication or managing a health condition.</p>
-  <p class="madeby">A <a href="https://www.wanetlab.ca" target="_blank" rel="noopener">Wanet Lab</a> app · wanetlab.ca · <a href="routine.html">My daily routine</a></p>
+  <p id="t-foot">Vitamins Inside is general education, not medical advice. Read and follow product labels, and talk to a healthcare professional before starting any supplement, especially if you are pregnant, nursing, taking medication or managing a health condition.</p>
+  <p class="madeby" id="t-madeby">A <a href="https://www.wanetlab.ca" target="_blank" rel="noopener">Wanet Lab</a> app · wanetlab.ca · <a href="routine.html">My daily routine</a></p>
 </footer>
 
 <script type="module">
-import { createPlayer } from './engine.js';
-import { EPISODES, AREAS } from './episodes.js';
+import { createPlayer } from './engine.js?v=zh1';
+import { EPISODES, AREAS } from './episodes.js?v=zh1';
+import { ZH, AREAS_ZH } from './episodes-zh.js?v=zh1';
+
+// ---------- language ----------
+const ZHL = document.documentElement.dataset.lang === 'zh';
+const UI_ZH = {
+  't-discover': '发现更多', todayBtn: '☀️ 今日课程', loading: '加载中…', tapsound: '🔊 点一下听声音',
+  't-findin': '哪些食物里有', 't-findin2': '食物来源', 't-more': '了解更多 <span>加拿大卫生部说明和来源</span>',
+  't-hc': '加拿大卫生部说明（中文为我们的翻译）', 't-sources': '来源', prev: '← 上一课', next: '下一课 →',
+  't-all': '全部课程', 't-allp': '关于维生素、矿物质以及它们如何帮助身体的小动画。13 种维生素都在这里，还会不断增加新课程。',
+  noresults: '没有找到课程。试试别的词，比如食物（胡萝卜）、身体部位（眼睛）或感觉（睡眠）。',
+  't-notes': '<div><b>简单易懂</b>发光的身体是帮助解释知识的卡通，不是医学图像。</div><div><b>真实来源</b>每节课都使用加拿大卫生部批准的说明，并附上出处链接。</div><div><b>食物优先</b>均衡饮食是最好的来源。关于你自己的健康问题，请咨询医生或药剂师。</div>',
+  't-foot': 'Vitamins Inside 是一般性的健康知识，不是医疗建议。请阅读并遵循产品标签；开始服用任何补充剂之前，请咨询医疗专业人士，尤其是怀孕、哺乳、正在服药或有健康问题时。',
+  't-madeby': '<a href="https://www.wanetlab.ca" target="_blank" rel="noopener">Wanet Lab</a> 出品的应用 · wanetlab.ca · <a href="routine.html">我的日常</a>' };
+if (ZHL) {
+  for (const [id, html] of Object.entries(UI_ZH)) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
+  document.getElementById('search').placeholder = '搜索：睡眠、胡萝卜、心脏、维生素C…';
+  document.getElementById('searchBtn').setAttribute('aria-label', '搜索课程');
+  document.getElementById('arrowPrev').setAttribute('aria-label', '上一课');
+  document.getElementById('arrowNext').setAttribute('aria-label', '下一课');
+}
+// letters like A, B12, Ca stay; other lessons show the first Chinese characters on their card
+const KEEP_SHORT = /^(B\d+|[ACDEIK]|Ca|Fe|Mg|Zn|Se|Cu|Cr|Si|Ω3|Q10|HMB|NAC|GABA)$/;
+EPISODES.forEach(e => {
+  e.titleEn = e.title; e.areaLabel = ZHL ? AREAS_ZH[e.area] : e.area;
+  const z = ZH[e.id];
+  if (!ZHL || !z) return;
+  e.searchEn = [...e.foodNames, e.plain, e.captionTarget].join(' ');
+  Object.assign(e, { lang: 'zh', title: z.t, captionTarget: z.ct, captionEnd: z.ce, foodNames: z.f, plain: z.p, points: z.h,
+    voice: e.voice.map(([t], i) => [t, z.v[i] || '']) });
+  if (!KEEP_SHORT.test(e.short)) { const n = z.t.replace(/^[A-Za-zα-ω]+-/, ''); e.short = n.length <= 5 ? n : n.slice(0, 3); e.shortLen = e.short.length; }
+  e.sources = e.sources.map(s => ({ url: s.url, label: /^Health Canada licence/.test(s.label) ? s.label.replace('Health Canada licence', '加拿大卫生部许可')
+    : /NCCIH/.test(s.label) ? `美国国家补充与综合健康中心：${z.t}` : `美国国立卫生研究院资料：${z.t}` }));
+});
+const areaName = a => ZHL ? (AREAS_ZH[a] || a) : a;
+let wasToday = false;
+document.querySelectorAll('.langsw button').forEach(b => {
+  b.setAttribute('aria-pressed', String((b.dataset.l === 'zh') === ZHL));
+  b.onclick = () => {
+    if ((b.dataset.l === 'zh') === ZHL) return;
+    try { localStorage.setItem('vi-lang', b.dataset.l); } catch (err) {}
+    location.hash = (wasToday ? 'today' : EPISODES[current].id) + '~still';
+    location.reload();
+  };
+});
 
 const $ = id => document.getElementById(id);
 const player = createPlayer({ stage: $('stage'), caption: $('caption'), endcard: $('endcard'), playBtn: $('play'), scrub: $('scrub'), time: $('time'), loading: $('loading') });
@@ -292,8 +348,11 @@ const AREA_WORDS = {
   Calm: 'sleep calm relax stress rest insomnia', Gut: 'digestion stomach tummy gut belly', Heart: 'heart cardiovascular circulation',
   Brain: 'brain memory thinking focus', Joints: 'joints knees', Energy: 'energy tired fatigue', Immune: 'immune immunity',
   Bones: 'bones teeth', Skin: 'skin hair nails beauty', Eyes: 'eyes vision eyesight', Blood: 'blood', Liver: 'liver',
-  Thyroid: 'thyroid', Antioxidant: 'antioxidant', Muscles: 'muscle muscles strength exercise sport fitness' };
-const searchText = e => [e.title, e.short, e.area, AREA_WORDS[e.area] || '', kindOf(e), e.plain, ...e.foodNames, e.captionTarget, e.id.replace(/-/g, ' ')].join(' ').toLowerCase();
+  Thyroid: 'thyroid', Antioxidant: 'antioxidant', Muscles: 'muscle muscles strength exercise sport fitness',
+  _zh: { Calm: '睡眠 失眠 放松 压力 平静 睡觉', Gut: '消化 胃 肚子 肠道 肠胃', Heart: '心脏 心血管 循环', Brain: '大脑 记忆 专注 思考',
+    Joints: '关节 膝盖', Energy: '能量 疲劳 累 精力', Immune: '免疫 抵抗力', Bones: '骨骼 骨头 牙齿', Skin: '皮肤 头发 指甲 美容',
+    Eyes: '眼睛 视力', Blood: '血液 贫血', Liver: '肝脏 肝', Thyroid: '甲状腺', Antioxidant: '抗氧化', Muscles: '肌肉 力量 运动 健身' } };
+const searchText = e => [e.title, e.title.replace(/\s/g, ''), e.titleEn, e.short, e.area, e.areaLabel, AREA_WORDS[e.area] || '', AREA_WORDS._zh[e.area] || '', e.searchEn || '', kindOf(e), areaName(kindOf(e)), e.plain, ...e.foodNames, e.captionTarget, e.id.replace(/-/g, ' ')].join(' ').toLowerCase();
 const PLANNED = [];  // all planned lessons are done; add ideas here as ['Title', 'Area']
 // what kind of nutrient each lesson is about (for the Vitamins / Minerals filter)
 const MINERALS = new Set(['calcium', 'iron', 'magnesium', 'zinc', 'selenium', 'iodine', 'copper', 'manganese', 'chromium', 'phosphorus', 'potassium', 'silica']);
@@ -304,11 +363,12 @@ function show(i, autoplay = true, isTodayPick = false) {
   current = (i + EPISODES.length) % EPISODES.length;
   const e = EPISODES[current];
   player.load(e);
+  wasToday = isTodayPick;
   $('i-ep').textContent = isTodayPick
-    ? `Today's lesson · ${new Date().toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' })}`
-    : `Lesson ${String(e.num).padStart(2, '0')}`;
+    ? `${ZHL ? '今日课程' : "Today's lesson"} · ${new Date().toLocaleDateString(ZHL ? 'zh-CN' : 'en-CA', { weekday: 'long', month: 'long', day: 'numeric' })}`
+    : ZHL ? `第 ${e.num} 课` : `Lesson ${String(e.num).padStart(2, '0')}`;
   $('i-title').textContent = e.title;
-  $('i-area').textContent = `${e.emoji} ${e.area}`;
+  $('i-area').textContent = `${e.emoji} ${e.areaLabel}`;
   $('i-plain').textContent = e.plain;
   $('i-points').innerHTML = e.points.map(p => `<li>${p}</li>`).join('');
   $('i-foods').innerHTML = e.foodNames.map((n, k) => `<span>${e.foodEmoji[k]} ${n}</span>`).join('');
@@ -326,16 +386,16 @@ const CHIP_COLORS = {
 function renderChips() {
   const count = k => EPISODES.filter(e => kindOf(e) === k).length;
   const col = a => `style="--c:${CHIP_COLORS[a] || '#8a7f73'}"`;
-  $('chips').innerHTML = ['All', ...KINDS].map(a => `<button class="chip kind${a === filter ? ' on' : ''}" data-a="${a}" ${col(a)}>${a}${a === 'All' ? '' : ` <small>${count(a)}</small>`}</button>`).join('')
+  $('chips').innerHTML = ['All', ...KINDS].map(a => `<button class="chip kind${a === filter ? ' on' : ''}" data-a="${a}" ${col(a)}>${areaName(a)}${a === 'All' ? '' : ` <small>${count(a)}</small>`}</button>`).join('')
     + '<span class="chipsep" aria-hidden="true"></span>'
-    + AREAS.filter(a => EPISODES.some(e => e.area === a)).map(a => `<button class="chip${a === filter ? ' on' : ''}" data-a="${a}" ${col(a)}>${a}</button>`).join('');
+    + AREAS.filter(a => EPISODES.some(e => e.area === a)).map(a => `<button class="chip${a === filter ? ' on' : ''}" data-a="${a}" ${col(a)}>${areaName(a)}</button>`).join('');
   $('chips').querySelectorAll('.chip').forEach(b => b.onclick = () => { filter = b.dataset.a; renderChips(); renderGrid(); });
 }
 function renderGrid() {
   const q = query.toLowerCase();
   const inFilter = EPISODES.map((e, i) => [e, i]).filter(([e]) => filter === 'All' || e.area === filter || kindOf(e) === filter);
   // an exact title like "vitamin c" wins; then the whole phrase; then every word
-  const exact = inFilter.filter(([e]) => e.title.toLowerCase() === q);
+  const exact = inFilter.filter(([e]) => [e.title, e.titleEn].some(t => t.toLowerCase().replace(/\s/g, '') === q.replace(/\s/g, '')));
   const phrase = inFilter.filter(([e]) => searchText(e).includes(q));
   const words = q.split(/\s+/).filter(Boolean);
   const list = !q ? inFilter : exact.length ? exact : phrase.length ? phrase : inFilter.filter(([e]) => words.every(w => searchText(e).includes(w)));
@@ -343,9 +403,9 @@ function renderGrid() {
   const cards = list.map(([e, i]) => `
     <button class="card${i === current ? ' now' : ''}" data-i="${i}">
       <div class="thumb" style="background: linear-gradient(140deg, ${e.color}, ${e.color}bb)">
-        <span class="big">${e.short}</span><span class="emo">${e.emoji}</span><span class="play">▶ ${String(e.num).padStart(2, '0')}</span>
+        <span class="big"${e.shortLen > 2 ? ` style="font-size:${[0, 0, 0, 30, 24, 20][e.shortLen]}px"` : ''}>${e.short}</span><span class="emo">${e.emoji}</span><span class="play">▶ ${String(e.num).padStart(2, '0')}</span>
       </div>
-      <div class="meta"><small>${e.area}</small><b>${e.title}</b></div>
+      <div class="meta"><small>${e.areaLabel}</small><b>${e.title}</b></div>
     </button>`).join('');
   const soon = filter === 'All' && !query ? PLANNED.map(([t, a]) => `
     <div class="card soon"><div class="thumb"><span class="big">${t.replace('Vitamin ', '')}</span></div>
