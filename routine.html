@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Daily Routine · Vitamins Inside</title>
+<meta name="description" content="The three FitLine drinks I take every day: what's in them, when I take them, and what Health Canada says they do.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf7f2; --surface: #ffffff; --ink: #2a2622; --muted: #6f675e;
+    --accent: #c8643b; --accent-ink: #ffffff; --line: #ece4da; --soft: #fdeede;
+    --orange: #f08a24; --citrus: #e3b50f; --berry: #d2435a; --de1: #1a1a1a; --de2: #dd0000; --de3: #ffce00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #1c1a18; --surface: #262320; --ink: #f1ece6; --muted: #b0a79c; --accent: #e8875c; --accent-ink: #1c1a18; --line: #38332e; --soft: #2c2622; --de1: #f1ece6; }
+  }
+  :root[data-theme="dark"] { --bg: #1c1a18; --surface: #262320; --ink: #f1ece6; --muted: #b0a79c; --accent: #e8875c; --accent-ink: #1c1a18; --line: #38332e; --soft: #2c2622; --de1: #f1ece6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.15; margin: 0; }
+  a { color: inherit; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: var(--accent-ink); padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand .logo { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, #ffb347, #ff6f61); display: grid; place-items: center; color: #fff; font: 15px "Archivo Black", sans-serif; }
+  .brand b { font-family: Fraunces, serif; font-size: 20px; }
+  .back { font-size: 14px; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+
+  .hero { padding-top: 32px; padding-bottom: 40px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; align-items: center; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(36px, 6vw, 56px); }
+  .hero h1 em { color: var(--accent); font-style: italic; font-weight: 500; }
+  .hero p { color: var(--muted); font-size: 18px; margin: 16px 0 0; max-width: 48ch; }
+  .day { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 20px 22px; display: grid; gap: 14px; }
+  .day h3 { font: 600 12px/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .slot { display: flex; align-items: center; gap: 14px; }
+  .slot .t { font: 15px "Archivo Black", sans-serif; width: 74px; flex: none; }
+  .slot .dots { display: flex; gap: 6px; }
+  .slot .dots i { width: 14px; height: 32px; border-radius: 5px; display: block; }
+  .slot span { color: var(--muted); font-size: 14px; }
+
+  section { padding-top: 48px; padding-bottom: 48px; border-top: 1px solid var(--line); }
+  .head { max-width: 640px; margin-bottom: 28px; }
+  .head h2 { font-size: clamp(26px, 4vw, 36px); }
+  .head p { color: var(--muted); margin: 10px 0 0; }
+
+  .germany { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .fact { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+  .fact .ic { font-size: 26px; }
+  .fact h3 { font-size: 19px; margin: 8px 0 6px; }
+  .fact p { margin: 0; color: var(--muted); font-size: 14px; }
+  .flag { display: inline-flex; height: 18px; width: 30px; border-radius: 3px; overflow: hidden; flex-direction: column; vertical-align: -3px; margin-right: 6px; border: 1px solid var(--line); }
+  .flag i { flex: 1; }
+
+  .drinks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px 22px; display: flex; flex-direction: column; gap: 10px; border-top: 6px solid var(--c); }
+  .card .when { font-size: 13px; font-weight: 600; color: var(--c); text-transform: uppercase; letter-spacing: .05em; }
+  .card h3 { font-size: 24px; }
+  .card .what { color: var(--muted); font-size: 15px; margin: 0; }
+  .card .label { font: 600 11px/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  .card ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  .card .note { font-size: 13px; color: var(--muted); background: var(--soft); border-radius: 10px; padding: 8px 10px; }
+  .card .foot { margin-top: auto; padding-top: 8px; display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+  .card .foot a { text-decoration: none; border-bottom: 1px solid var(--line); }
+
+  .shop { text-align: center; }
+  .shop .box { background: var(--soft); border-radius: 26px; padding: 36px 24px; }
+  .shop h2 { font-size: clamp(26px, 4vw, 36px); }
+  .shop p { color: var(--muted); max-width: 52ch; margin: 12px auto 22px; }
+  .shop .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .disclose { max-width: 600px; margin: 22px auto 0; font-size: 13.5px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size: 12.5px; }
+  footer p { margin: 0 0 8px; max-width: 95ch; }
+
+  @media (max-width: 820px) {
+    .hero, .germany, .drinks { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="./"><span class="logo">V+</span><b>Vitamins Inside</b></a>
+  <a class="back" href="./">← Back to lessons</a>
+</header>
+
+<main>
+  <section class="wrap hero" style="border-top:0">
+    <div>
+      <div class="eyebrow">My daily routine</div>
+      <h1>Three drinks, <em>every day.</em></h1>
+      <p>The lessons in this app are about vitamins in general. People often ask what I take myself, so here it is: three FitLine drinks that are part of my day.</p>
+    </div>
+    <div class="day" aria-label="When I take them">
+      <h3>My day</h3>
+      <div class="slot"><span class="t">Morning</span><div class="dots"><i style="background:var(--orange)"></i><i style="background:var(--berry)"></i></div><span>Basics + Activize</span></div>
+      <div class="slot"><span class="t">Evening</span><div class="dots"><i style="background:var(--citrus)"></i></div><span>Restorate</span></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="head">
+      <h2><span class="flag" aria-hidden="true"><i style="background:var(--de1)"></i><i style="background:var(--de2)"></i><i style="background:var(--de3)"></i></span>Made in Germany</h2>
+      <p>FitLine is made by PM-International in Germany. Here's what the company says about how it's made.</p>
+    </div>
+    <div class="germany">
+      <div class="fact"><div class="ic">🏭</div><h3>German quality standards</h3><p>Made following German GMP (Good Manufacturing Practice) standards used for the pharmaceutical industry.</p></div>
+      <div class="fact"><div class="ic">🔬</div><h3>Independently tested</h3><p>Tested by an independent lab for purity, quality and safety.</p></div>
+      <div class="fact"><div class="ic">🏅</div><h3>Trusted by athletes</h3><p>Listed on the Cologne List, which means the products are tested for banned substances.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="head">
+      <h2>What I take</h2>
+      <p>Each one is authorized for sale by Health Canada. The wording under "Health Canada says" comes from each product's licence.</p>
+    </div>
+    <div class="drinks">
+      <article class="card" style="--c:var(--orange)">
+        <div class="when">Morning</div>
+        <h3>Basics</h3>
+        <p class="what">An orange-flavoured vitamin drink. It also has plant extracts such as acerola cherry and grape seed.</p>
+        <div class="label">Health Canada says</div>
+        <ul><li>Multi-vitamin supplement.</li><li>Helps to maintain immune function.</li></ul>
+        <div class="foot">
+          <a href="https://health-products.canada.ca/lnhpd-bdpsnh/info?licence=80140369" target="_blank" rel="noopener">NPN 80140369</a>
+          <a href="https://www.fitline.com/ca/en-us/products/0705073" target="_blank" rel="noopener">Product info ↗</a>
+        </div>
+      </article>
+      <article class="card" style="--c:var(--berry)">
+        <div class="when">Morning</div>
+        <h3>Activize Oxyplus</h3>
+        <p class="what">A drink with B vitamins and vitamin C, flavoured with ginger and guarana.</p>
+        <div class="label">Health Canada says</div>
+        <ul><li>Helps in energy metabolism.</li><li>Source of antioxidants.</li></ul>
+        <div class="note">Contains a little caffeine (10 mg per serving), so I take it in the morning.</div>
+        <div class="foot">
+          <a href="https://health-products.canada.ca/lnhpd-bdpsnh/info?licence=80122822" target="_blank" rel="noopener">NPN 80122822</a>
+          <a href="https://www.fitline.com/ca/en-us/products/0708054" target="_blank" rel="noopener">Product info ↗</a>
+        </div>
+      </article>
+      <article class="card" style="--c:var(--citrus)">
+        <div class="when">Evening</div>
+        <h3>Restorate Citrus</h3>
+        <p class="what">A citrus mineral drink with calcium, magnesium, zinc, iron and more.</p>
+        <div class="label">Health Canada says</div>
+        <ul><li>Source of electrolytes for the maintenance of good health.</li><li>Helps to maintain normal muscle function.</li></ul>
+        <div class="foot">
+          <a href="https://health-products.canada.ca/lnhpd-bdpsnh/info?licence=80147965" target="_blank" rel="noopener">NPN 80147965</a>
+          <a href="https://www.fitline.com/ca/en-us/products/0702037" target="_blank" rel="noopener">Product info ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap shop">
+    <div class="box">
+      <h2>Curious to try them?</h2>
+      <p>No pressure at all. You're welcome to ask me anything first. If you'd like to order, my shop link takes you to the official FitLine website.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.pm-international.com/de/en-us/home?TP=22398879" target="_blank" rel="noopener">Visit my FitLine shop ↗</a>
+        <a class="btn ghost" href="mailto:info@wanetlab.ca?subject=FitLine%20question">✉️ Ask me first</a>
+      </div>
+      <p class="disclose">I'm an independent FitLine distributor. If you order through my link, I may earn a commission. You never need to buy anything to ask a question or to use the lessons.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>This page is about products I personally use. It isn't medical advice. Read and follow the label, and talk to a healthcare professional before starting any supplement, especially if you are pregnant, nursing, taking medication or managing a health condition. FitLine and PM-International are trademarks of their owner; this is not an official PM-International website.</p>
+  <p><a href="./">← Back to Vitamins Inside</a> · A <a href="https://www.wanetlab.ca" target="_blank" rel="noopener">Wanet Lab</a> app</p>
+</footer>
+
+</body>
+</html>
