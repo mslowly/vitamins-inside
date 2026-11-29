@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vitamins Inside: short animated lessons about vitamins, minerals and natural health products, with sources. A Wanet Lab app.">
+<title>Vitamins Inside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf7f2; --surface: #ffffff; --ink: #2a2622; --muted: #6f675e;
+    --accent: #c8643b; --accent-ink: #ffffff; --line: #ece4da; --soft: #fdeede;
+    --note-bg: #fff6d9; --note-ink: #6b5310;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1a18; --surface: #262320; --ink: #f1ece6; --muted: #b0a79c;
+      --accent: #e8875c; --accent-ink: #1c1a18; --line: #38332e; --soft: #2c2622;
+      --note-bg: #3a3218; --note-ink: #f2dc9a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1a18; --surface: #262320; --ink: #f1ece6; --muted: #b0a79c;
+    --accent: #e8875c; --accent-ink: #1c1a18; --line: #38332e; --soft: #2c2622;
+    --note-bg: #3a3218; --note-ink: #f2dc9a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; line-height: 1.15; margin: 0; }
+  a { color: inherit; }
+  .draft { background: var(--note-bg); color: var(--note-ink); font-size: 13px; text-align: center; padding: 8px 16px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: var(--accent-ink); padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 600; border: 0; font-size: 14px; cursor: pointer; font-family: inherit; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+
+  /* top bar with the small corner link */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand .logo { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, #ffb347, #ff6f61); display: grid; place-items: center; color: #fff; font: 15px "Archivo Black", sans-serif; }
+  .brand b { font-family: Fraunces, serif; font-size: 20px; }
+  .corner { font-size: 12.5px; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; white-space: nowrap; }
+  .corner:hover { color: var(--ink); }
+  .topright { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .todaybtn { border: 0; background: var(--accent); color: var(--accent-ink); font: 600 13px Inter, sans-serif; padding: 7px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .todaybtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* player + info */
+  .feature { display: grid; grid-template-columns: 400px 1fr; gap: 40px; align-items: start; padding-top: 12px; padding-bottom: 56px; }
+  .stage { position: relative; width: 100%; aspect-ratio: 2 / 3; border-radius: 26px; overflow: hidden; background: #f7d9bd; box-shadow: 0 18px 40px rgba(120,70,30,.18); }
+  .stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+  .loading { position: absolute; inset: 0; display: grid; place-items: center; color: #8a6a50; font-weight: 600; }
+  .caption { position: absolute; left: 8px; right: 8px; top: 80%; text-align: center; pointer-events: none; font: clamp(24px, 8vw, 40px)/1.05 "Archivo Black", Impact, sans-serif; color: #fff; letter-spacing: .02em; -webkit-text-stroke: 2px #1a1a1a; paint-order: stroke fill; text-shadow: 0 4px 0 #1a1a1a; opacity: 0; }
+  .caption.pop { animation: pop .4s cubic-bezier(.3,1.7,.5,1) forwards; }
+  @keyframes pop { from { opacity: 0; transform: scale(.4) rotate(-8deg); } to { opacity: 1; transform: none; } }
+  .endcard { position: absolute; inset: auto 14px 14px 14px; background: rgba(255,255,255,.94); color: #2a2622; border-radius: 18px; padding: 14px 16px; text-align: center; opacity: 0; transform: translateY(14px); transition: .4s; pointer-events: none; }
+  .endcard.show { opacity: 1; transform: none; }
+  .endcard .t { font: 24px/1.1 "Archivo Black", sans-serif; }
+  .endcard .a { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8a7a6a; margin: 2px 0 6px; }
+  .endcard .f { font-size: 26px; }
+  .endcard .f small { display: block; font-size: 11px; color: #8a7a6a; letter-spacing: .06em; text-transform: uppercase; }
+  .controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  .controls .btn { min-width: 96px; justify-content: center; }
+  .controls input { flex: 1; accent-color: var(--accent); }
+  .sound { border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; width: 40px; height: 40px; font-size: 18px; cursor: pointer; flex: none; }
+  .tapsound { position: absolute; top: 14px; right: 14px; border: 0; background: rgba(30,24,20,.78); color: #fff; font: 600 14px Inter, sans-serif; padding: 9px 14px; border-radius: 999px; cursor: pointer; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: scale(1.06); } }
+  @media (prefers-reduced-motion: reduce) { .tapsound { animation: none; } }
+  .time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; width: 38px; text-align: right; }
+
+  .info .ep { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+  .info h1 { font-size: clamp(36px, 5vw, 56px); margin: 6px 0 4px; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; background: var(--soft); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; }
+  .plain { font-size: 19px; color: var(--ink); margin: 18px 0 22px; max-width: 52ch; }
+  .box { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; margin-bottom: 14px; }
+  .box h3 { font: 600 12px/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .box ul { margin: 0; padding-left: 18px; }
+  .box li { margin: 4px 0; }
+  .foods { display: flex; flex-wrap: wrap; gap: 8px; }
+  .foods span { background: var(--soft); border-radius: 12px; padding: 6px 12px; font-size: 14px; }
+  .foodrow { margin: 0 0 16px; }
+  .foodrow .label { display: block; font: 600 12px/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .more { border: 1px solid var(--line); border-radius: 16px; background: var(--surface); margin-bottom: 18px; }
+  .more summary { cursor: pointer; list-style: none; padding: 12px 16px; font-weight: 600; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::before { content: '+'; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--soft); font-size: 15px; line-height: 1; }
+  .more[open] summary::before { content: '−'; }
+  .more summary span { font-weight: 400; font-size: 13px; color: var(--muted); }
+  .more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 16px; }
+  .more-body { padding: 0 18px 16px; }
+  .more-body h3 { font: 600 12px/1 Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 8px 0 8px; }
+  .more-body ul { margin: 0 0 14px; padding-left: 18px; }
+  .more-body li { margin: 4px 0; }
+  .sources a { display: block; font-size: 14px; color: var(--muted); margin: 3px 0; }
+  .nav { display: flex; gap: 10px; margin-top: 6px; }
+
+  /* library */
+  .library { padding-top: 56px; padding-bottom: 64px; border-top: 1px solid var(--line); }
+  .library .head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .library h2 { font-size: clamp(28px, 4vw, 38px); }
+  .library .head p { color: var(--muted); margin: 6px 0 0; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: 500 14px Inter, sans-serif; cursor: pointer; }
+  .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .chip small { font-size: 12px; opacity: .65; margin-left: 2px; }
+  .chip.kind { font-weight: 600; }
+  .searchbox { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 6px 4px 16px; margin-bottom: 16px; max-width: 560px; }
+  .searchbox:focus-within { border-color: var(--accent); }
+  .searchbox input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 16px Inter, sans-serif; padding: 9px 4px; outline: none; }
+  .searchbtn { border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; width: 34px; height: 34px; font-size: 15px; cursor: pointer; flex: none; }
+  .noresults { color: var(--muted); margin: 8px 0 20px; }
+  .chipsep { width: 1px; align-self: stretch; background: var(--line); margin: 2px 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+  .card { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 0; overflow: hidden; cursor: pointer; font: inherit; color: inherit; transition: transform .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+  .card.now { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .thumb { aspect-ratio: 4 / 3; display: grid; place-items: center; position: relative; }
+  .thumb .big { font: 44px/1 "Archivo Black", sans-serif; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.18); }
+  .thumb .emo { position: absolute; top: 10px; right: 12px; font-size: 22px; }
+  .thumb .play { position: absolute; bottom: 10px; left: 12px; background: rgba(255,255,255,.92); color: #2a2622; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+  .card .meta { padding: 12px 14px 14px; }
+  .card .meta small { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .card .meta b { display: block; font-family: Fraunces, serif; font-size: 18px; margin-top: 2px; }
+  .soon { border-style: dashed; cursor: default; opacity: .7; }
+  .soon:hover { transform: none; box-shadow: none; }
+  .soon .thumb { background: var(--soft); }
+  .soon .thumb .big { color: var(--muted); text-shadow: none; font-size: 30px; }
+
+  .note { border-top: 1px solid var(--line); padding-top: 40px; padding-bottom: 40px; color: var(--muted); font-size: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .note b { color: var(--ink); display: block; margin-bottom: 4px; font-size: 15px; }
+  footer { border-top: 1px solid var(--line); padding-top: 24px; padding-bottom: 40px; color: var(--muted); font-size: 12.5px; }
+  footer p { margin: 0 0 8px; max-width: 95ch; }
+  footer .madeby { font-weight: 600; color: var(--ink); }
+
+  @media (max-width: 860px) {
+    .feature { grid-template-columns: 1fr; gap: 24px; }
+    .player { max-width: 400px; width: 100%; margin: 0 auto; }
+    .note { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .brand b { font-size: 17px; }
+    .corner { font-size: 11.5px; padding: 4px 10px; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .thumb .big { font-size: 34px; }
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="#"><span class="logo">V+</span><b>Vitamins Inside</b></a>
+  <div class="topright">
+    <button class="searchbtn" id="searchBtn" aria-label="Search lessons" title="Search">🔍</button>
+    <button class="todaybtn" id="todayBtn">☀️ Today's lesson</button>
+    <a class="corner" href="my-fitline.html">Margaret's FitLine page ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap feature" id="watch">
+    <div class="player">
+      <div class="stage" id="stage">
+        <div class="loading" id="loading">Loading…</div>
+        <div class="caption" id="caption"></div>
+        <button class="tapsound" id="tapsound">🔊 Tap for sound</button>
+        <div class="endcard" id="endcard">
+          <div class="t" data-title></div>
+          <div class="a" data-area></div>
+          <div class="f"><small>Find it in</small><span data-foods></span></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="play">▶ Play</button>
+        <input id="scrub" type="range" min="0" max="16" step="0.01" value="0" aria-label="Lesson timeline">
+        <span class="time" id="time">0.0s</span>
+        <button class="sound" id="sound" aria-label="Turn sound off" title="Sound">🔊</button>
+      </div>
+    </div>
+
+    <div class="info" id="info">
+      <div class="ep" id="i-ep"></div>
+      <h1 id="i-title"></h1>
+      <span class="tag" id="i-area"></span>
+      <p class="plain" id="i-plain"></p>
+      <div class="foodrow"><span class="label">Find it in</span><div class="foods" id="i-foods"></div></div>
+      <details class="more" id="more">
+        <summary>Learn more <span>Health Canada wording &amp; sources</span></summary>
+        <div class="more-body">
+          <h3>What Health Canada says it does</h3>
+          <ul id="i-points"></ul>
+          <h3>Sources</h3>
+          <div class="sources" id="i-sources"></div>
+        </div>
+      </details>
+      <div class="nav">
+        <button class="btn ghost" id="prev">← Previous</button>
+        <button class="btn ghost" id="next">Next lesson →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap library" id="library">
+    <div class="head">
+      <div>
+        <h2>All lessons</h2>
+        <p>Short cartoons about vitamins, minerals and how they help your body. All 13 vitamins are here, and new lessons are added regularly.</p>
+      </div>
+    </div>
+    <div class="searchbox">
+      <span aria-hidden="true">🔍</span>
+      <input id="search" type="search" placeholder="Search: sleep, carrot, heart, vitamin C…" aria-label="Search lessons" autocomplete="off">
+    </div>
+    <div class="chips" id="chips"></div>
+    <p class="noresults" id="noresults" hidden>No lessons found. Try another word, like a food (carrot), a body part (eyes) or a feeling (sleep).</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap note">
+    <div><b>Made to be simple</b>The glowing body is a cartoon that helps explain an idea. It isn't a medical image.</div>
+    <div><b>Real sources</b>Each lesson uses Health Canada's approved wording and links to where it comes from.</div>
+    <div><b>Food first</b>A balanced diet is the best source. For your own health questions, ask your doctor or pharmacist.</div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Vitamins Inside is general education, not medical advice. Read and follow product labels, and talk to a healthcare professional before starting any supplement, especially if you are pregnant, nursing, taking medication or managing a health condition.</p>
+  <p class="madeby">A <a href="https://www.wanetlab.ca" target="_blank" rel="noopener">Wanet Lab</a> app · wanetlab.ca</p>
+  <p>Made by Margaret, an independent FitLine distributor. The lessons don't promote any product. <a href="my-fitline.html">Margaret's FitLine page</a> · <a href="mailto:info@wanetlab.ca?subject=Vitamins%20Inside">info@wanetlab.ca</a></p>
+</footer>
+
+<script type="module">
+import { createPlayer } from './engine.js';
+import { EPISODES, AREAS } from './episodes.js';
+
+const $ = id => document.getElementById(id);
+const player = createPlayer({ stage: $('stage'), caption: $('caption'), endcard: $('endcard'), playBtn: $('play'), scrub: $('scrub'), time: $('time'), loading: $('loading') });
+window.player = player;
+
+// Sound: phones only allow speech after the first tap anywhere on the page.
+if (!player.canSpeak) { $('sound').hidden = true; $('tapsound').hidden = true; }
+document.addEventListener('pointerdown', e => { player.unlock(); if (e.target !== $('tapsound')) $('tapsound').hidden = true; }, { capture: true });
+$('tapsound').onclick = () => { player.unlock(); $('tapsound').hidden = true; player.setSound(true); $('sound').textContent = '🔊'; player.seek(0); player.play(); };
+$('sound').onclick = () => {
+  player.setSound(!player.soundOn);
+  $('sound').textContent = player.soundOn ? '🔊' : '🔇';
+  $('sound').setAttribute('aria-label', player.soundOn ? 'Turn sound off' : 'Turn sound on');
+};
+
+let current = 0, filter = 'All', query = '';
+// everything a person might type to find a lesson
+const AREA_WORDS = {
+  Calm: 'sleep calm relax stress rest insomnia', Gut: 'digestion stomach tummy gut belly', Heart: 'heart cardiovascular circulation',
+  Brain: 'brain memory thinking focus', Joints: 'joints knees', Energy: 'energy tired fatigue', Immune: 'immune immunity',
+  Bones: 'bones teeth', Skin: 'skin hair nails beauty', Eyes: 'eyes vision eyesight', Blood: 'blood', Liver: 'liver',
+  Thyroid: 'thyroid', Antioxidant: 'antioxidant', Muscles: 'muscle muscles strength exercise sport fitness' };
+const searchText = e => [e.title, e.short, e.area, AREA_WORDS[e.area] || '', kindOf(e), e.plain, ...e.foodNames, e.captionTarget, e.id.replace(/-/g, ' ')].join(' ').toLowerCase();
+const PLANNED = [];  // all planned lessons are done; add ideas here as ['Title', 'Area']
+// what kind of nutrient each lesson is about (for the Vitamins / Minerals filter)
+const MINERALS = new Set(['calcium', 'iron', 'magnesium', 'zinc', 'selenium', 'iodine', 'copper', 'manganese', 'chromium', 'phosphorus', 'potassium', 'silica']);
+const kindOf = e => MINERALS.has(e.id) ? 'Minerals' : (e.id.startsWith('vitamin-') || e.id === 'folate' || e.id === 'biotin') ? 'Vitamins' : 'Other';
+const KINDS = ['Vitamins', 'Minerals', 'Other'];
+
+function show(i, autoplay = true, isTodayPick = false) {
+  current = (i + EPISODES.length) % EPISODES.length;
+  const e = EPISODES[current];
+  player.load(e);
+  $('i-ep').textContent = isTodayPick
+    ? `Today's lesson · ${new Date().toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric' })}`
+    : `Lesson ${String(e.num).padStart(2, '0')}`;
+  $('i-title').textContent = e.title;
+  $('i-area').textContent = `${e.emoji} ${e.area}`;
+  $('i-plain').textContent = e.plain;
+  $('i-points').innerHTML = e.points.map(p => `<li>${p}</li>`).join('');
+  $('i-foods').innerHTML = e.foodNames.map((n, k) => `<span>${e.foodEmoji[k]} ${n}</span>`).join('');
+  $('more').open = false;
+  $('i-sources').innerHTML = e.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a>`).join('');
+  document.querySelectorAll('.card[data-i]').forEach(c => c.classList.toggle('now', +c.dataset.i === current));
+  if (autoplay) setTimeout(() => player.play(), 300);
+}
+
+function renderChips() {
+  const count = k => EPISODES.filter(e => kindOf(e) === k).length;
+  $('chips').innerHTML = ['All', ...KINDS].map(a => `<button class="chip kind${a === filter ? ' on' : ''}" data-a="${a}">${a}${a === 'All' ? '' : ` <small>${count(a)}</small>`}</button>`).join('')
+    + '<span class="chipsep" aria-hidden="true"></span>'
+    + AREAS.filter(a => EPISODES.some(e => e.area === a)).map(a => `<button class="chip${a === filter ? ' on' : ''}" data-a="${a}">${a}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(b => b.onclick = () => { filter = b.dataset.a; renderChips(); renderGrid(); });
+}
+function renderGrid() {
+  const q = query.toLowerCase();
+  const inFilter = EPISODES.map((e, i) => [e, i]).filter(([e]) => filter === 'All' || e.area === filter || kindOf(e) === filter);
+  // an exact title like "vitamin c" wins; then the whole phrase; then every word
+  const exact = inFilter.filter(([e]) => e.title.toLowerCase() === q);
+  const phrase = inFilter.filter(([e]) => searchText(e).includes(q));
+  const words = q.split(/\s+/).filter(Boolean);
+  const list = !q ? inFilter : exact.length ? exact : phrase.length ? phrase : inFilter.filter(([e]) => words.every(w => searchText(e).includes(w)));
+  $('noresults').hidden = list.length > 0;
+  const cards = list.map(([e, i]) => `
+    <button class="card${i === current ? ' now' : ''}" data-i="${i}">
+      <div class="thumb" style="background: linear-gradient(140deg, ${e.color}, ${e.color}bb)">
+        <span class="big">${e.short}</span><span class="emo">${e.emoji}</span><span class="play">▶ ${String(e.num).padStart(2, '0')}</span>
+      </div>
+      <div class="meta"><small>${e.area}</small><b>${e.title}</b></div>
+    </button>`).join('');
+  const soon = filter === 'All' && !query ? PLANNED.map(([t, a]) => `
+    <div class="card soon"><div class="thumb"><span class="big">${t.replace('Vitamin ', '')}</span></div>
+    <div class="meta"><small>Coming soon</small><b>${t}</b></div></div>`).join('') : '';
+  $('grid').innerHTML = cards + soon;
+  $('grid').querySelectorAll('.card[data-i]').forEach(c => c.onclick = () => { show(+c.dataset.i); $('watch').scrollIntoView({ behavior: 'smooth' }); });
+}
+$('search').addEventListener('input', e => { query = e.target.value.trim(); renderGrid(); });
+$('searchBtn').onclick = () => { $('library').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('search').focus(), 400); };
+$('prev').onclick = () => show(current - 1);
+$('next').onclick = () => show(current + 1);
+
+renderChips(); renderGrid();
+// "#today" picks a different lesson each calendar day, the same for everyone that day
+// Daily lessons go in order: Lesson 1 on the start day, Lesson 2 the next day, and so on, then start over.
+const START_DAY = new Date(2026, 10, 28);  // November 28, 2026 = Lesson 1
+const now = new Date();
+const daysSinceStart = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - START_DAY) / 86400000);
+const todayIndex = ((daysSinceStart % EPISODES.length) + EPISODES.length) % EPISODES.length;
+const fromHash = EPISODES.findIndex(e => location.hash.startsWith('#' + e.id) && !location.hash.startsWith('#' + e.id + '2'));
+const isToday = location.hash.startsWith('#today') || fromHash < 0;
+show(isToday ? todayIndex : (fromHash >= 0 ? fromHash : 0), !location.hash.includes('still'), isToday);
+$('todayBtn').onclick = () => { show(todayIndex, true, true); $('watch').scrollIntoView({ behavior: 'smooth' }); };
+</script>
+</body>
+</html>
