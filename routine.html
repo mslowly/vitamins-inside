@@ -151,10 +151,17 @@
   .member ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; text-align: left; }
   .member li { font-size: 15px; font-weight: 600; line-height: 1.35; padding-left: 22px; position: relative; }
   .member li::before { content: "✓"; position: absolute; left: 0; color: var(--c); font-weight: 800; }
-  .member li span { display: block; font-size: 12.5px; font-weight: 400; color: #c9c2ee; margin-top: 2px; }
   .team-note { margin: 18px 0 0; font-size: 12px; color: #a59ecf; }
   @media (max-width: 760px) { .team-cols { grid-template-columns: 1fr; } .team h2 { font-size: 24px; } }
   @media (prefers-reduced-motion: reduce) { .member .cup b, .member .cup s { animation: none; } }
+  :root[data-lang="zh"] .en, :root:not([data-lang="zh"]) .zh { display: none !important; }
+  .topr { display: flex; align-items: center; gap: 10px; }
+  .langsw { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+  .langsw button { white-space: nowrap; border: 0; background: transparent; color: var(--muted); font: 700 13px Inter, sans-serif; padding: 6px 12px; cursor: pointer; }
+  .langsw button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  @media (max-width: 460px) { .top .back { font-size: 0; padding: 6px 12px; } .top .back::before { content: "←"; font-size: 16px; } }
+  .langsw button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  :root[data-lang="zh"] body { font-family: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; }
   .cardtop { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
   .card { transition: transform .2s, box-shadow .2s; }
   .card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 14px 30px rgba(0,0,0,.08); }
@@ -172,32 +179,37 @@
 
 <header class="wrap top">
   <a class="brand" href="./"><span class="logo">V+</span><b>Vitamins Inside</b></a>
-  <a class="back" href="./">← Back to lessons</a>
+  <div class="topr">
+    <div class="langsw" role="group" aria-label="Language">
+      <button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button>
+    </div>
+    <a class="back" href="./"><span class="en">← Back to lessons</span><span class="zh">← 返回课程</span></a>
+  </div>
 </header>
 
 <main>
   <section class="wrap hero" style="border-top:0">
     <div>
-      <div class="eyebrow">My daily routine</div>
-      <h1>My little <em>daily ritual.</em></h1>
-      <p>The lessons in this app are about vitamins in general. People often ask what I take myself, so here it is: three FitLine drinks that are part of my day.</p>
+      <div class="eyebrow"><span class="en">My daily routine</span><span class="zh">我的日常</span></div>
+      <h1><span class="en">My little <em>daily ritual.</em></span><span class="zh">我的<em>每日小仪式。</em></span></h1>
+      <p><span class="en">The lessons in this app are about vitamins in general. People often ask what I take myself, so here it is: three FitLine drinks that are part of my day.</span><span class="zh">这个应用里的课程讲的是维生素的一般知识。常有人问我自己吃什么，所以在这里分享：三款 FitLine 饮品，是我每天生活的一部分。</span></p>
     </div>
     <div class="stagebox">
       <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <img class="portrait" src="margaret-3d.png" alt="My 3D portrait" onerror="this.remove()">
+      <img class="portrait" src="margaret-3d.png" alt="" onerror="this.remove()">
       <div class="glasses">
         <div class="group">
           <div class="cups" aria-hidden="true">
             <div class="glass" style="--c:var(--orange);--d:0s"><b></b><s></s><s></s><s></s></div>
             <div class="glass" style="--c:var(--berry);--d:.4s"><b></b><s></s><s></s><s></s></div>
           </div>
-          <div class="cap"><span class="when"><em>☀️</em> Morning</span><small>大白 Basics + 小红 Activize</small></div>
+          <div class="cap"><span class="when"><em>☀️</em> <span class="en">Morning</span><span class="zh">早上</span></span><small>大白 Basics + 小红 Activize</small></div>
         </div>
         <div class="group evening">
           <div class="cups" aria-hidden="true">
             <div class="glass" style="--c:var(--citrus);--d:.8s"><b></b><s></s><s></s><s></s></div>
           </div>
-          <div class="cap"><span class="when"><em>🌙</em> Evening</span><small>小白 Restorate</small></div>
+          <div class="cap"><span class="when"><em>🌙</em> <span class="en">Evening</span><span class="zh">晚上</span></span><small>小白 Restorate</small></div>
         </div>
       </div>
     </div>
@@ -206,104 +218,92 @@
   <section class="wrap teamwrap">
     <div class="team">
       <div class="team-head">
-        <div class="team-kicker">The daily team · 三合一</div>
-        <h2>三杯饮品，三个任务</h2>
-        <p>Three drinks, three jobs</p>
+        <div class="team-kicker"><span class="en">The daily team</span><span class="zh">三合一</span></div>
+        <h2><span class="en">Three drinks, three jobs</span><span class="zh">三杯饮品，三个任务</span></h2>
+        <p><span class="en">A little team for your whole day</span><span class="zh">陪伴你一整天的好搭档</span></p>
       </div>
       <div class="team-cols">
         <div class="member" style="--c:#f08a24">
-          <div class="job">管补充 · Fill up</div>
+          <div class="job"><span class="en">Fill up</span><span class="zh">管补充</span></div>
           <div class="cup"><b></b><s></s><s></s></div>
           <div class="nick">大白</div>
-          <div class="name">Basics · Morning</div>
-          <ul>
-            <li>多种维生素补充<span>Multi-vitamin supplement</span></li>
-            <li>帮助维持免疫功能<span>Helps to maintain immune function</span></li>
-            <li>有助于胶原蛋白形成，维持骨骼、牙齿和牙龈健康<span>Helps in collagen formation to maintain healthy bones, cartilage, teeth and gums</span></li>
-          </ul>
+          <div class="name"><span class="en">Basics · Morning</span><span class="zh">Basics · 早上</span></div>
+          <ul><li><span class="en">Multi-vitamin supplement</span><span class="zh">多种维生素补充</span></li><li><span class="en">Helps to maintain immune function</span><span class="zh">帮助维持免疫功能</span></li><li><span class="en">Helps in collagen formation to maintain healthy bones, cartilage, teeth and gums</span><span class="zh">有助于胶原蛋白形成，维持骨骼、软骨、牙齿和牙龈健康</span></li></ul>
         </div>
         <div class="member" style="--c:#d2435a">
-          <div class="job">管能量 · Power up</div>
+          <div class="job"><span class="en">Power up</span><span class="zh">管能量</span></div>
           <div class="cup"><b></b><s></s><s></s></div>
           <div class="nick">小红</div>
-          <div class="name">Activize · Morning</div>
-          <ul>
-            <li>有助于能量代谢<span>Helps in energy metabolism</span></li>
-            <li>帮助能量的产生<span>Helps in energy production</span></li>
-            <li>抗氧化物的来源<span>Source of antioxidants</span></li>
-          </ul>
+          <div class="name"><span class="en">Activize · Morning</span><span class="zh">Activize · 早上</span></div>
+          <ul><li><span class="en">Helps in energy metabolism</span><span class="zh">有助于能量代谢</span></li><li><span class="en">Helps in energy production</span><span class="zh">帮助能量的产生</span></li><li><span class="en">Source of antioxidants</span><span class="zh">抗氧化物的来源</span></li></ul>
         </div>
         <div class="member" style="--c:#e3b50f">
-          <div class="job">管修养 · Wind down</div>
+          <div class="job"><span class="en">Wind down</span><span class="zh">管修养</span></div>
           <div class="cup"><b></b><s></s><s></s></div>
           <div class="nick">小白</div>
-          <div class="name">Restorate · Evening</div>
-          <ul>
-            <li>帮助维持正常肌肉功能<span>Helps to maintain normal muscle function</span></li>
-            <li>有助于骨骼和牙齿的发育与维持<span>Helps in the development and maintenance of bones and teeth</span></li>
-            <li>帮助维持健康的头发、指甲和皮肤<span>Helps to maintain healthy hair, nails and skin</span></li>
-          </ul>
+          <div class="name"><span class="en">Restorate · Evening</span><span class="zh">Restorate · 晚上</span></div>
+          <ul><li><span class="en">Helps to maintain normal muscle function</span><span class="zh">帮助维持正常肌肉功能</span></li><li><span class="en">Helps in the development and maintenance of bones and teeth</span><span class="zh">有助于骨骼和牙齿的发育与维持</span></li><li><span class="en">Helps to maintain healthy hair, nails and skin</span><span class="zh">帮助维持健康的头发、指甲和皮肤</span></li></ul>
         </div>
       </div>
-      <p class="team-note">Wording from each product's Health Canada licence.</p>
+      <p class="team-note"><span class="en">Wording from each product's Health Canada licence.</span><span class="zh">内容来自各产品的加拿大卫生部许可（中文为我们的翻译）。</span></p>
     </div>
   </section>
 
   <section class="wrap">
     <div class="head">
       <div class="stamp" aria-hidden="true"><span>MADE IN<br><strong>GERMANY</strong></span></div>
-      <h2><span class="flag" aria-hidden="true"><i style="background:var(--de1)"></i><i style="background:var(--de2)"></i><i style="background:var(--de3)"></i></span>Made in Germany</h2>
-      <p>FitLine is made by PM-International in Germany. Here's what the company says about how it's made.</p>
+      <h2><span class="flag" aria-hidden="true"><i style="background:var(--de1)"></i><i style="background:var(--de2)"></i><i style="background:var(--de3)"></i></span><span class="en">Made in Germany</span><span class="zh">德国制造</span></h2>
+      <p><span class="en">FitLine is made by PM-International in Germany. Here's what the company says about how it's made.</span><span class="zh">FitLine 由 PM-International 在德国生产。以下是公司介绍的生产方式。</span></p>
     </div>
     <div class="germany">
-      <div class="fact"><div class="ic">🏭</div><h3>German quality standards</h3><p>Made following German GMP (Good Manufacturing Practice) standards used for the pharmaceutical industry.</p></div>
-      <div class="fact"><div class="ic">🔬</div><h3>Independently tested</h3><p>Tested by an independent lab for purity, quality and safety.</p></div>
-      <div class="fact"><div class="ic">🏅</div><h3>Trusted by athletes</h3><p>Listed on the Cologne List, which means the products are tested for banned substances.</p></div>
+      <div class="fact"><div class="ic">🏭</div><h3><span class="en">German quality standards</span><span class="zh">德国质量标准</span></h3><p><span class="en">Made following German GMP (Good Manufacturing Practice) standards used for the pharmaceutical industry.</span><span class="zh">按照德国制药行业使用的 GMP（良好生产规范）标准生产。</span></p></div>
+      <div class="fact"><div class="ic">🔬</div><h3><span class="en">Independently tested</span><span class="zh">独立检测</span></h3><p><span class="en">Tested by an independent lab for purity, quality and safety.</span><span class="zh">由独立实验室检测纯度、质量和安全。</span></p></div>
+      <div class="fact"><div class="ic">🏅</div><h3><span class="en">Trusted by athletes</span><span class="zh">运动员信赖</span></h3><p><span class="en">Listed on the Cologne List, which means the products are tested for banned substances.</span><span class="zh">列入科隆名单（Cologne List），表示产品经过违禁物质检测。</span></p></div>
     </div>
   </section>
 
   <section class="wrap">
     <div class="head">
-      <h2>What I take</h2>
-      <p>Each one is authorized for sale by Health Canada. The wording under "Health Canada says" comes from each product's licence.</p>
+      <h2><span class="en">What I take</span><span class="zh">我喝的产品</span></h2>
+      <p><span class="en">Each one is authorized for sale by Health Canada. The wording under &ldquo;Health Canada says&rdquo; comes from each product's licence.</span><span class="zh">每款都经加拿大卫生部批准销售。“加拿大卫生部说明”下的内容来自各产品的许可（中文为我们的翻译）。</span></p>
     </div>
     <div class="facts">
-      <span>🇩🇪 Made in Germany</span><span>🥤 A powder you mix with water</span><span>📦 Basics &amp; Restorate: 30 sachets per box</span>
+      <span>🇩🇪 <span class="en">Made in Germany</span><span class="zh">德国制造</span></span><span>🥤 <span class="en">A powder you mix with water</span><span class="zh">粉剂，用水冲服</span></span><span>📦 <span class="en">Basics &amp; Restorate: 30 sachets per box</span><span class="zh">大白和小白：每盒 30 包</span></span>
     </div>
     <div class="drinks">
       <article class="card" style="--c:var(--orange)">
-        <div class="when">Morning</div>
-        <div class="cardtop"><h3>Basics <span class="nick">大白 · Big White</span></h3><div class="glass mini" aria-hidden="true"><b></b><s></s><s></s></div></div>
-        <p class="what">An orange-flavoured morning drink made with fruit, vegetables and fibre.</p>
-        <div class="label">What's inside</div>
-        <div class="inside"><span>🥦 Broccoli</span><span>🥬 Spinach</span><span>🥕 Carrots</span><span>🍅 Tomato</span><span>🥗 White cabbage</span><span>🍒 Acerola cherry</span><span>🍇 Grape seed</span><span>🍵 Green tea</span><span>🌾 Oat &amp; pea fibre</span><span>🦠 Lactic acid cultures</span><span>✨ Enzymes</span><span>💊 Vitamins A, C, E</span><span>⚪ Selenium</span></div>
-        <div class="label">Health Canada says</div>
-        <ul><li>Multi-vitamin supplement.</li><li>Helps to maintain immune function.</li></ul>
+        <div class="when"><span class="en">Morning</span><span class="zh">早上</span></div>
+        <div class="cardtop"><h3>Basics <span class="nick"><span class="en">大白 · Big White</span><span class="zh">大白</span></span></h3><div class="glass mini" aria-hidden="true"><b></b><s></s><s></s></div></div>
+        <p class="what"><span class="en">An orange-flavoured morning drink made with fruit, vegetables and fibre.</span><span class="zh">橙子口味的早晨饮品，含水果、蔬菜和膳食纤维。</span></p>
+        <div class="label"><span class="en">What's inside</span><span class="zh">里面有什么</span></div>
+        <div class="inside"><span><span class="en">🥦 Broccoli</span><span class="zh">🥦 西兰花</span></span><span><span class="en">🥬 Spinach</span><span class="zh">🥬 菠菜</span></span><span><span class="en">🥕 Carrots</span><span class="zh">🥕 胡萝卜</span></span><span><span class="en">🍅 Tomato</span><span class="zh">🍅 番茄</span></span><span><span class="en">🥗 White cabbage</span><span class="zh">🥗 白菜</span></span><span><span class="en">🍒 Acerola cherry</span><span class="zh">🍒 针叶樱桃</span></span><span><span class="en">🍇 Grape seed</span><span class="zh">🍇 葡萄籽</span></span><span><span class="en">🍵 Green tea</span><span class="zh">🍵 绿茶</span></span><span><span class="en">🌾 Oat &amp; pea fibre</span><span class="zh">🌾 燕麦和豌豆纤维</span></span><span><span class="en">🦠 Lactic acid cultures</span><span class="zh">🦠 乳酸菌</span></span><span><span class="en">✨ Enzymes</span><span class="zh">✨ 酶</span></span><span><span class="en">💊 Vitamins A, C, E</span><span class="zh">💊 维生素 A、C、E</span></span><span><span class="en">⚪ Selenium</span><span class="zh">⚪ 硒</span></span></div>
+        <div class="label"><span class="en">Health Canada says</span><span class="zh">加拿大卫生部说明</span></div>
+        <ul><li><span class="en">Multi-vitamin supplement.</span><span class="zh">多种维生素补充。</span></li><li><span class="en">Helps to maintain immune function.</span><span class="zh">帮助维持免疫功能。</span></li></ul>
         <div class="foot">
           <a href="https://health-products.canada.ca/lnhpd-bdpsnh/info?licence=80140369" target="_blank" rel="noopener">NPN 80140369</a>
         </div>
       </article>
       <article class="card" style="--c:var(--berry)">
-        <div class="when">Morning</div>
-        <div class="cardtop"><h3>Activize Oxyplus <span class="nick">小红 · Little Red</span></h3><div class="glass mini" aria-hidden="true"><b></b><s></s><s></s></div></div>
-        <p class="what">A blackcurrant-flavoured morning drink with B vitamins.</p>
-        <div class="label">What's inside</div>
-        <div class="inside"><span>🔋 Vitamins B1, B2, B3, B5</span><span>🔋 B6, B7, B9, B12</span><span>🍊 Vitamin C</span><span>🟣 Beetroot</span><span>🌰 Guarana</span><span>🫚 Ginger</span><span>🌊 Seaweed (algae)</span></div>
-        <div class="label">Health Canada says</div>
-        <ul><li>Helps in energy metabolism.</li><li>Source of antioxidants.</li></ul>
-        <div class="note">Contains a little caffeine (10 mg per serving), so I take it in the morning.</div>
+        <div class="when"><span class="en">Morning</span><span class="zh">早上</span></div>
+        <div class="cardtop"><h3>Activize Oxyplus <span class="nick"><span class="en">小红 · Little Red</span><span class="zh">小红</span></span></h3><div class="glass mini" aria-hidden="true"><b></b><s></s><s></s></div></div>
+        <p class="what"><span class="en">A blackcurrant-flavoured morning drink with B vitamins.</span><span class="zh">黑加仑口味的早晨饮品，含 B 族维生素。</span></p>
+        <div class="label"><span class="en">What's inside</span><span class="zh">里面有什么</span></div>
+        <div class="inside"><span><span class="en">🔋 Vitamins B1, B2, B3, B5</span><span class="zh">🔋 维生素 B1、B2、B3、B5</span></span><span><span class="en">🔋 B6, B7, B9, B12</span><span class="zh">🔋 B6、B7、B9、B12</span></span><span><span class="en">🍊 Vitamin C</span><span class="zh">🍊 维生素 C</span></span><span><span class="en">🟣 Beetroot</span><span class="zh">🟣 甜菜根</span></span><span><span class="en">🌰 Guarana</span><span class="zh">🌰 瓜拉纳</span></span><span><span class="en">🫚 Ginger</span><span class="zh">🫚 姜</span></span><span><span class="en">🌊 Seaweed (algae)</span><span class="zh">🌊 海藻</span></span></div>
+        <div class="label"><span class="en">Health Canada says</span><span class="zh">加拿大卫生部说明</span></div>
+        <ul><li><span class="en">Helps in energy metabolism.</span><span class="zh">有助于能量代谢。</span></li><li><span class="en">Source of antioxidants.</span><span class="zh">抗氧化物的来源。</span></li></ul>
+        <div class="note"><span class="en">Contains a little caffeine (10 mg per serving), so I take it in the morning.</span><span class="zh">含少量咖啡因（每份 10 毫克），所以我早上喝。</span></div>
         <div class="foot">
           <a href="https://health-products.canada.ca/lnhpd-bdpsnh/info?licence=80122822" target="_blank" rel="noopener">NPN 80122822</a>
         </div>
       </article>
       <article class="card" style="--c:var(--citrus)">
-        <div class="when">Evening</div>
-        <div class="cardtop"><h3>Restorate Citrus <span class="nick">小白 · Little White</span></h3><div class="glass mini" aria-hidden="true"><b></b><s></s><s></s></div></div>
-        <p class="what">A lemony evening drink full of minerals.</p>
-        <div class="label">What's inside</div>
-        <div class="inside"><span>🦴 Calcium</span><span>💪 Magnesium</span><span>🍌 Potassium</span><span>⚪ Zinc</span><span>🩸 Iron</span><span>⚪ Selenium</span><span>🔶 Copper</span><span>⚪ Manganese</span><span>⚪ Chromium</span><span>☀️ Vitamin D</span></div>
-        <div class="label">Health Canada says</div>
-        <ul><li>Source of electrolytes for the maintenance of good health.</li><li>Helps to maintain normal muscle function.</li></ul>
+        <div class="when"><span class="en">Evening</span><span class="zh">晚上</span></div>
+        <div class="cardtop"><h3>Restorate Citrus <span class="nick"><span class="en">小白 · Little White</span><span class="zh">小白</span></span></h3><div class="glass mini" aria-hidden="true"><b></b><s></s><s></s></div></div>
+        <p class="what"><span class="en">A lemony evening drink full of minerals.</span><span class="zh">柠檬口味的晚间饮品，富含矿物质。</span></p>
+        <div class="label"><span class="en">What's inside</span><span class="zh">里面有什么</span></div>
+        <div class="inside"><span><span class="en">🦴 Calcium</span><span class="zh">🦴 钙</span></span><span><span class="en">💪 Magnesium</span><span class="zh">💪 镁</span></span><span><span class="en">🍌 Potassium</span><span class="zh">🍌 钾</span></span><span><span class="en">⚪ Zinc</span><span class="zh">⚪ 锌</span></span><span><span class="en">🩸 Iron</span><span class="zh">🩸 铁</span></span><span><span class="en">⚪ Selenium</span><span class="zh">⚪ 硒</span></span><span><span class="en">🔶 Copper</span><span class="zh">🔶 铜</span></span><span><span class="en">⚪ Manganese</span><span class="zh">⚪ 锰</span></span><span><span class="en">⚪ Chromium</span><span class="zh">⚪ 铬</span></span><span><span class="en">☀️ Vitamin D</span><span class="zh">☀️ 维生素 D</span></span></div>
+        <div class="label"><span class="en">Health Canada says</span><span class="zh">加拿大卫生部说明</span></div>
+        <ul><li><span class="en">Source of electrolytes for the maintenance of good health.</span><span class="zh">电解质的来源，有助于维持健康。</span></li><li><span class="en">Helps to maintain normal muscle function.</span><span class="zh">帮助维持正常肌肉功能。</span></li></ul>
         <div class="foot">
           <a href="https://health-products.canada.ca/lnhpd-bdpsnh/info?licence=80147965" target="_blank" rel="noopener">NPN 80147965</a>
         </div>
@@ -313,30 +313,48 @@
 
   <section class="wrap shop">
     <div class="box">
-      <h2>Curious to try them?</h2>
-      <p>No pressure at all. You're welcome to ask me anything first.</p>
-      <p class="deal">💡 <strong>Contact me before you order.</strong> I'm happy to help you choose.</p>
+      <h2><span class="en">Curious to try them?</span><span class="zh">想试试吗？</span></h2>
+      <p><span class="en">No pressure at all. You're welcome to ask me anything first.</span><span class="zh">完全没有压力，欢迎先问我任何问题。</span></p>
+      <p class="deal">💡 <span class="en"><strong>Contact me before you order.</strong> I'm happy to help you choose.</span><span class="zh"><strong>下单前请先联系我。</strong>我很乐意帮你挑选。</span></p>
       <div class="btns">
-        <a class="btn" href="https://www.pm-international.com/de/en-us/home?TP=22398879" target="_blank" rel="noopener">Visit my FitLine shop ↗</a>
-        <a class="btn ghost" href="mailto:info@wanetlab.ca?subject=FitLine%20question">✉️ Ask me first</a>
+        <a class="btn" href="https://www.pm-international.com/de/en-us/home?TP=22398879" target="_blank" rel="noopener"><span class="en">Visit my FitLine shop ↗</span><span class="zh">访问我的 FitLine 商店 ↗</span></a>
+        <a class="btn ghost" href="mailto:info@wanetlab.ca?subject=FitLine%20question">✉️ <span class="en">Ask me first</span><span class="zh">先问问我</span></a>
       </div>
       <div class="wechat">
-        <img src="wechat-qr.png" alt="QR code to add me on WeChat" width="140" height="140">
+        <img src="wechat-qr.png" alt="WeChat QR code" width="140" height="140">
         <div>
-          <b>💬 微信 WeChat</b>
-          <p>Scan the code to message me on WeChat, or tap the button on your phone.</p>
-          <a class="btn ghost" href="https://u.wechat.com/kP8vfkAdEayxgCB16cWIywM?s=2" target="_blank" rel="noopener">Open WeChat</a>
+          <b>💬 <span class="en">WeChat</span><span class="zh">微信</span></b>
+          <p><span class="en">Scan the code to message me on WeChat, or tap the button on your phone.</span><span class="zh">扫码在微信上给我留言，或在手机上点下面的按钮。</span></p>
+          <a class="btn ghost" href="https://u.wechat.com/kP8vfkAdEayxgCB16cWIywM?s=2" target="_blank" rel="noopener"><span class="en">Open WeChat</span><span class="zh">打开微信</span></a>
         </div>
       </div>
-      <p class="disclose">I'm an independent FitLine distributor. If you order through my link, I may earn a commission. You never need to buy anything to ask a question or to use the lessons.</p>
+      <p class="disclose"><span class="en">I'm an independent FitLine distributor. If you order through my link, I may earn a commission. You never need to buy anything to ask a question or to use the lessons.</span><span class="zh">我是独立的 FitLine 经销商。如果你通过我的链接下单，我可能会获得佣金。提问或使用课程完全不需要购买任何东西。</span></p>
     </div>
   </section>
 </main>
 
 <footer class="wrap">
-  <p>This page is about products I personally use. It isn't medical advice. Read and follow the label, and talk to a healthcare professional before starting any supplement, especially if you are pregnant, nursing, taking medication or managing a health condition. FitLine and PM-International are trademarks of their owner; this is not an official PM-International website.</p>
-  <p><a href="./">← Back to Vitamins Inside</a> · A <a href="https://www.wanetlab.ca" target="_blank" rel="noopener">Wanet Lab</a> app</p>
+  <p><span class="en">This page is about products I personally use. It isn't medical advice. Read and follow the label, and talk to a healthcare professional before starting any supplement, especially if you are pregnant, nursing, taking medication or managing a health condition. FitLine and PM-International are trademarks of their owner; this is not an official PM-International website.</span><span class="zh">本页面介绍的是我个人使用的产品，并非医疗建议。请阅读并遵循标签说明；开始服用任何补充剂之前，请咨询医疗专业人士，尤其是怀孕、哺乳、正在服药或有健康问题时。FitLine 和 PM-International 是其所有者的商标；本网站并非 PM-International 官方网站。</span></p>
+  <p><a href="./"><span class="en">← Back to Vitamins Inside</span><span class="zh">← 返回 Vitamins Inside</span></a> · <span class="en">A <a href="https://www.wanetlab.ca" target="_blank" rel="noopener">Wanet Lab</a> app</span><span class="zh"><a href="https://www.wanetlab.ca" target="_blank" rel="noopener">Wanet Lab</a> 出品的应用</span></p>
 </footer>
+
+<script>
+// EN | 中文: remembers the choice; first visit follows the phone/computer language
+(function () {
+  var root = document.documentElement;
+  function setLang(l) {
+    root.dataset.lang = l; root.lang = l === 'zh' ? 'zh-Hans' : 'en';
+    document.title = l === 'zh' ? '我的日常 · Vitamins Inside' : 'My Daily Routine · Vitamins Inside';
+    document.querySelectorAll('.langsw button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l); });
+    try { localStorage.setItem('vi-lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('vi-lang'); } catch (e) {}
+  var hash = location.hash.replace('#', '');
+  setLang(hash === 'zh' || hash === 'en' ? hash : saved || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en'));
+  document.querySelectorAll('.langsw button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.l); }; });
+})();
+</script>
 
 </body>
 </html>
