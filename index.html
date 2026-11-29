@@ -100,8 +100,15 @@
   .library h2 { font-size: clamp(28px, 4vw, 38px); }
   .library .head p { color: var(--muted); margin: 6px 0 0; }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
-  .chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 14px; font: 500 14px Inter, sans-serif; cursor: pointer; }
-  .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  /* each filter has its own colour (--c); soft tint at rest, filled when chosen */
+  .chip { --c: #8a7f73; border: 1.5px solid color-mix(in srgb, var(--c) 40%, transparent); background: color-mix(in srgb, var(--c) 14%, var(--surface));
+    color: color-mix(in srgb, var(--c) 70%, var(--ink)); border-radius: 999px; padding: 7px 14px; font: 600 14px Inter, sans-serif; cursor: pointer; transition: transform .12s, background .2s; }
+  .chip:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--c) 24%, var(--surface)); }
+  .chip.on { background: var(--c); color: #fff; border-color: var(--c); box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 40%, transparent); }
+  .chip.on small { opacity: .85; }
+  .chip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip:not(.on) { color: color-mix(in srgb, var(--c) 40%, #ffffff); background: color-mix(in srgb, var(--c) 26%, #1c1a18); border-color: color-mix(in srgb, var(--c) 55%, #1c1a18); } }
+  :root[data-theme="dark"] .chip:not(.on) { color: color-mix(in srgb, var(--c) 40%, #ffffff); background: color-mix(in srgb, var(--c) 26%, #1c1a18); border-color: color-mix(in srgb, var(--c) 55%, #1c1a18); }
   .chip small { font-size: 12px; opacity: .65; margin-left: 2px; }
   .chip.kind { font-weight: 600; }
   .searchbox { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 6px 4px 16px; margin-bottom: 16px; max-width: 560px; }
@@ -300,11 +307,17 @@ function show(i, autoplay = true, isTodayPick = false) {
   if (autoplay) setTimeout(() => player.play(), 300);
 }
 
+const CHIP_COLORS = {
+  All: '#3d342c', Vitamins: '#ff7a1a', Minerals: '#1f9bb3', Other: '#5aa646',
+  Eyes: '#f08a24', Energy: '#e6a100', Blood: '#e0344a', Heart: '#ff4d8d', Immune: '#2bb3cc', Bones: '#7d8fa3',
+  Antioxidant: '#8e6cff', Muscles: '#3f7bea', Skin: '#f2709c', Thyroid: '#3b97d3', Gut: '#3fb878', Liver: '#d4553d',
+  Joints: '#e09a00', Calm: '#7e57c2', Brain: '#a8b51f' };
 function renderChips() {
   const count = k => EPISODES.filter(e => kindOf(e) === k).length;
-  $('chips').innerHTML = ['All', ...KINDS].map(a => `<button class="chip kind${a === filter ? ' on' : ''}" data-a="${a}">${a}${a === 'All' ? '' : ` <small>${count(a)}</small>`}</button>`).join('')
+  const col = a => `style="--c:${CHIP_COLORS[a] || '#8a7f73'}"`;
+  $('chips').innerHTML = ['All', ...KINDS].map(a => `<button class="chip kind${a === filter ? ' on' : ''}" data-a="${a}" ${col(a)}>${a}${a === 'All' ? '' : ` <small>${count(a)}</small>`}</button>`).join('')
     + '<span class="chipsep" aria-hidden="true"></span>'
-    + AREAS.filter(a => EPISODES.some(e => e.area === a)).map(a => `<button class="chip${a === filter ? ' on' : ''}" data-a="${a}">${a}</button>`).join('');
+    + AREAS.filter(a => EPISODES.some(e => e.area === a)).map(a => `<button class="chip${a === filter ? ' on' : ''}" data-a="${a}" ${col(a)}>${a}</button>`).join('');
   $('chips').querySelectorAll('.chip').forEach(b => b.onclick = () => { filter = b.dataset.a; renderChips(); renderGrid(); });
 }
 function renderGrid() {
