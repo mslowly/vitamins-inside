@@ -132,6 +132,29 @@
   .inside span { background: var(--soft); border-radius: 999px; padding: 4px 10px; font-size: 12.5px; }
   .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 20px; }
   .facts span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; }
+  /* the daily team: dark blue panel, three columns */
+  .teamwrap { border-top: 0; padding-top: 8px; }
+  .team { background: linear-gradient(160deg, #1f2c55, #2b2350); color: #f5f2ff; border-radius: 28px; padding: 34px 24px 26px; text-align: center; position: relative; overflow: hidden; }
+  .team::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 15% 10%, rgba(255,255,255,.08), transparent 40%), radial-gradient(circle at 90% 90%, rgba(255,200,120,.08), transparent 40%); pointer-events: none; }
+  .team-kicker { font: 600 12px/1 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #c9c2ee; margin-bottom: 10px; }
+  .team h2 { font: 30px/1.2 "Archivo Black", sans-serif; color: #fff; }
+  .team-head p { margin: 6px 0 26px; color: #c9c2ee; font-size: 16px; }
+  .team-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .member { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 22px; padding: 20px 16px; }
+  .member .job { display: inline-block; background: var(--c); color: #fff; font: 700 14px Inter, sans-serif; padding: 6px 14px; border-radius: 999px; }
+  .member .cup { position: relative; width: 54px; height: 76px; margin: 16px auto 6px; border: 3px solid rgba(255,255,255,.4); border-top: 0; border-radius: 6px 6px 16px 16px; overflow: hidden; background: rgba(255,255,255,.08); }
+  .member .cup b { position: absolute; left: -50%; bottom: 0; width: 200%; height: 74%; background: var(--c); border-radius: 40% 45% 0 0; animation: slosh 3s ease-in-out infinite; }
+  .member .cup s { position: absolute; bottom: 6px; left: 30%; width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.85); animation: rise 2.4s ease-in infinite; }
+  .member .cup s + s { left: 60%; width: 5px; height: 5px; animation-delay: 1.1s; }
+  .member .nick { font: 44px/1.1 "Archivo Black", sans-serif; color: #fff; letter-spacing: .04em; }
+  .member .name { color: #c9c2ee; font-size: 13px; font-weight: 600; margin: 4px 0 12px; }
+  .member ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; text-align: left; }
+  .member li { font-size: 15px; font-weight: 600; line-height: 1.35; padding-left: 22px; position: relative; }
+  .member li::before { content: "✓"; position: absolute; left: 0; color: var(--c); font-weight: 800; }
+  .member li span { display: block; font-size: 12.5px; font-weight: 400; color: #c9c2ee; margin-top: 2px; }
+  .team-note { margin: 18px 0 0; font-size: 12px; color: #a59ecf; }
+  @media (max-width: 760px) { .team-cols { grid-template-columns: 1fr; } .team h2 { font-size: 24px; } }
+  @media (prefers-reduced-motion: reduce) { .member .cup b, .member .cup s { animation: none; } }
   .cardtop { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
   .card { transition: transform .2s, box-shadow .2s; }
   .card:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 14px 30px rgba(0,0,0,.08); }
@@ -177,6 +200,52 @@
           <div class="cap"><span class="when"><em>🌙</em> Evening</span><small>小白 Restorate</small></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap teamwrap">
+    <div class="team">
+      <div class="team-head">
+        <div class="team-kicker">The daily team · 三合一</div>
+        <h2>三杯饮品，三个任务</h2>
+        <p>Three drinks, three jobs</p>
+      </div>
+      <div class="team-cols">
+        <div class="member" style="--c:#f08a24">
+          <div class="job">管补充 · Fill up</div>
+          <div class="cup"><b></b><s></s><s></s></div>
+          <div class="nick">大白</div>
+          <div class="name">Basics · Morning</div>
+          <ul>
+            <li>多种维生素补充<span>Multi-vitamin supplement</span></li>
+            <li>帮助维持免疫功能<span>Helps to maintain immune function</span></li>
+            <li>有助于胶原蛋白形成，维持骨骼、牙齿和牙龈健康<span>Helps in collagen formation to maintain healthy bones, cartilage, teeth and gums</span></li>
+          </ul>
+        </div>
+        <div class="member" style="--c:#d2435a">
+          <div class="job">管能量 · Power up</div>
+          <div class="cup"><b></b><s></s><s></s></div>
+          <div class="nick">小红</div>
+          <div class="name">Activize · Morning</div>
+          <ul>
+            <li>有助于能量代谢<span>Helps in energy metabolism</span></li>
+            <li>帮助能量的产生<span>Helps in energy production</span></li>
+            <li>抗氧化物的来源<span>Source of antioxidants</span></li>
+          </ul>
+        </div>
+        <div class="member" style="--c:#e3b50f">
+          <div class="job">管修养 · Wind down</div>
+          <div class="cup"><b></b><s></s><s></s></div>
+          <div class="nick">小白</div>
+          <div class="name">Restorate · Evening</div>
+          <ul>
+            <li>帮助维持正常肌肉功能<span>Helps to maintain normal muscle function</span></li>
+            <li>有助于骨骼和牙齿的发育与维持<span>Helps in the development and maintenance of bones and teeth</span></li>
+            <li>帮助维持健康的头发、指甲和皮肤<span>Helps to maintain healthy hair, nails and skin</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="team-note">Wording from each product's Health Canada licence.</p>
     </div>
   </section>
 
