@@ -89,7 +89,15 @@
     background: radial-gradient(circle at 30% 20%, #ffe3c7, transparent 55%), radial-gradient(circle at 80% 80%, #ffd6e6, transparent 55%), var(--surface); border: 1px solid var(--line); }
   .portrait { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .portrait ~ .glasses { display: none; }
-  .glasses { display: flex; gap: 18px; align-items: flex-end; margin-bottom: 78px; }
+  .glasses { display: flex; gap: 40px; align-items: flex-end; position: relative; z-index: 1; }
+  .group { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .cups { display: flex; gap: 12px; align-items: flex-end; }
+  .cap { display: flex; flex-direction: column; align-items: center; gap: 2px; background: rgba(255,255,255,.92); color: #2a2622; border-radius: 18px; padding: 8px 16px; box-shadow: 0 3px 10px rgba(0,0,0,.08); text-align: center; }
+  .cap .when { font: 15px "Archivo Black", sans-serif; }
+  .cap small { font-size: 13px; font-weight: 600; color: #6f675e; }
+  .cap em { font-style: normal; display: inline-block; animation: bob 2.6s ease-in-out infinite; }
+  .evening .cap { background: #2f2a4a; color: #f3efff; }
+  .evening .cap small { color: #c9c2ee; }
   .glass { position: relative; width: 64px; height: 104px; border: 3px solid rgba(120,90,70,.35); border-top: 0; border-radius: 6px 6px 20px 20px; overflow: hidden; background: rgba(255,255,255,.55); }
   .glass b { position: absolute; left: -50%; bottom: 0; width: 200%; height: 78%; background: var(--c); border-radius: 40% 45% 0 0; animation: slosh 3s ease-in-out infinite; animation-delay: var(--d, 0s); opacity: .9; }
   .glass s { position: absolute; bottom: 6px; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.85); animation: rise 2.4s ease-in infinite; }
@@ -124,7 +132,7 @@
   .shop .btn:first-child { animation: hop 3.2s ease-in-out infinite; }
   @keyframes hop { 0%, 70%, 100% { transform: translateY(0); } 78% { transform: translateY(-5px); } 86% { transform: translateY(0); } }
   @media (prefers-reduced-motion: reduce) { .glass b, .glass s, .bubbles i, .sm em, .stamp, .shop .btn:first-child { animation: none; } }
-  @media (max-width: 600px) { .stamp { width: 74px; height: 74px; right: 0; top: -6px; font-size: 9px; } .stamp strong { font-size: 11px; } }
+  @media (max-width: 600px) { .stamp { width: 74px; height: 74px; right: 0; top: -6px; font-size: 9px; } .stamp strong { font-size: 11px; } .stamp ~ h2, .stamp ~ p { padding-right: 84px; } }
 
   @media (max-width: 820px) {
     .hero, .germany, .drinks { grid-template-columns: 1fr; }
@@ -148,14 +156,20 @@
     <div class="stagebox">
       <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <img class="portrait" src="margaret-3d.png" alt="My 3D portrait" onerror="this.remove()">
-      <div class="glasses" aria-hidden="true">
-        <div class="glass" style="--c:var(--orange);--d:0s"><b></b><s></s><s></s><s></s></div>
-        <div class="glass" style="--c:var(--berry);--d:.4s"><b></b><s></s><s></s><s></s></div>
-        <div class="glass" style="--c:var(--citrus);--d:.8s"><b></b><s></s><s></s><s></s></div>
-      </div>
-      <div class="sunmoon">
-        <span class="sm"><em>☀️</em> Morning: Basics + Activize</span>
-        <span class="sm"><em>🌙</em> Evening: Restorate</span>
+      <div class="glasses">
+        <div class="group">
+          <div class="cups" aria-hidden="true">
+            <div class="glass" style="--c:var(--orange);--d:0s"><b></b><s></s><s></s><s></s></div>
+            <div class="glass" style="--c:var(--berry);--d:.4s"><b></b><s></s><s></s><s></s></div>
+          </div>
+          <div class="cap"><span class="when"><em>☀️</em> Morning</span><small>Basics + Activize</small></div>
+        </div>
+        <div class="group evening">
+          <div class="cups" aria-hidden="true">
+            <div class="glass" style="--c:var(--citrus);--d:.8s"><b></b><s></s><s></s><s></s></div>
+          </div>
+          <div class="cap"><span class="when"><em>🌙</em> Evening</span><small>Restorate</small></div>
+        </div>
       </div>
     </div>
   </section>
