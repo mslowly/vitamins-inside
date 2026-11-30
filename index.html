@@ -286,9 +286,9 @@
 </footer>
 
 <script type="module">
-import { createPlayer } from './engine.js?v=fl5';
-import { EPISODES, AREAS } from './episodes.js?v=fl5';
-import { ZH, AREAS_ZH } from './episodes-zh.js?v=fl5';
+import { createPlayer } from './engine.js?v=fl6';
+import { EPISODES, AREAS } from './episodes.js?v=fl6';
+import { ZH, AREAS_ZH } from './episodes-zh.js?v=fl6';
 
 // ---------- language ----------
 const ZHL = document.documentElement.dataset.lang === 'zh';
@@ -309,7 +309,7 @@ if (ZHL) {
   document.getElementById('arrowNext').setAttribute('aria-label', '下一课');
 }
 // letters like A, B12, Ca stay; other lessons show the first Chinese characters on their card
-const KEEP_SHORT = /^(B\d+|[ACDEIK]|Ca|Fe|Mg|Zn|Se|Cu|Cr|Si|Ω3|Q10|HMB|NAC|GABA)$/;
+const KEEP_SHORT = /^(B\d+|[ACDEIK]|Ca|Fe|Mg|Zn|Se|Cu|Cr|Si|Ω3|Q10|HMB|NAC|GABA|IB5|50\+)$/;
 EPISODES.forEach(e => {
   e.titleEn = e.title; e.areaLabel = ZHL ? AREAS_ZH[e.area] : e.area;
   const z = ZH[e.id];
@@ -382,8 +382,11 @@ function show(i, autoplay = true, isTodayPick = false) {
   $('i-area').textContent = `${e.emoji} ${e.areaLabel}`;
   $('i-plain').textContent = e.plain;
   $('i-prodnote').hidden = !e.product;
-  $('i-prodnote').innerHTML = ZHL ? '我是独立的 FitLine 经销商，这是我每天喝的饮品。<a href="routine.html">看看我的日常 →</a>'
-    : "I'm an independent FitLine distributor, and this is one of the drinks I take every day. <a href=\"routine.html\">See my daily routine →</a>";
+  $('i-prodnote').innerHTML = e.daily
+    ? (ZHL ? '我是独立的 FitLine 经销商，这是我每天喝的饮品。<a href="routine.html">看看我的日常 →</a>'
+      : "I'm an independent FitLine distributor, and this is one of the drinks I take every day. <a href=\"routine.html\">See my daily routine →</a>")
+    : (ZHL ? '这是一款 FitLine 产品。我是独立的 FitLine 经销商，想了解这款产品，欢迎问我。<a href="routine.html#contact">联系我 →</a>'
+      : "This is a FitLine product. I'm an independent FitLine distributor, so feel free to ask me about it. <a href=\"routine.html#contact\">Contact me →</a>");
   $('t-findin').textContent = e.product ? (ZHL ? '里面有什么' : "What's inside") : (ZHL ? '哪些食物里有' : 'Find it in');
   $('t-findin2').textContent = e.product ? (ZHL ? '里面有什么' : "What's inside") : (ZHL ? '食物来源' : 'Find it in');
   $('i-points').innerHTML = e.points.map(p => `<li>${p}</li>`).join('');
