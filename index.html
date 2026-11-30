@@ -69,6 +69,7 @@
   .endcard .t { font: 24px/1.1 "Archivo Black", sans-serif; }
   .endcard .a { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8a7a6a; margin: 2px 0 6px; }
   .endcard .f { font-size: 26px; }
+  .endcard.many .f { font-size: 20px; line-height: 1.35; }
   .endcard .f small { display: block; font-size: 11px; color: #8a7a6a; letter-spacing: .06em; text-transform: uppercase; }
   .controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
   .controls .btn { min-width: 96px; justify-content: center; }
@@ -286,9 +287,9 @@
 </footer>
 
 <script type="module">
-import { createPlayer } from './engine.js?v=fl7';
-import { EPISODES, AREAS } from './episodes.js?v=fl7';
-import { ZH, AREAS_ZH } from './episodes-zh.js?v=fl7';
+import { createPlayer } from './engine.js?v=fl8';
+import { EPISODES, AREAS } from './episodes.js?v=fl8';
+import { ZH, AREAS_ZH } from './episodes-zh.js?v=fl8';
 
 // ---------- language ----------
 const ZHL = document.documentElement.dataset.lang === 'zh';
@@ -387,8 +388,8 @@ function show(i, autoplay = true, isTodayPick = false) {
       : "I'm an independent FitLine distributor, and this is one of the drinks I take every day. <a href=\"routine.html\">See my daily routine →</a>")
     : (ZHL ? '这是一款 FitLine 产品。我是独立的 FitLine 经销商，想了解这款产品，欢迎问我。<a href="routine.html#contact">联系我 →</a>'
       : "This is a FitLine product. I'm an independent FitLine distributor, so feel free to ask me about it. <a href=\"routine.html#contact\">Contact me →</a>");
-  $('t-findin').textContent = e.product ? (ZHL ? '里面有什么' : "What's inside") : (ZHL ? '哪些食物里有' : 'Find it in');
-  $('t-findin2').textContent = e.product ? (ZHL ? '里面有什么' : "What's inside") : (ZHL ? '食物来源' : 'Find it in');
+  $('t-findin').textContent = e.inside ? (ZHL ? `里面有什么 · ${e.inside.length} 种成分` : `What's inside · ${e.inside.length} ingredients`) : (ZHL ? '哪些食物里有' : 'Find it in');
+  $('t-findin2').textContent = e.inside ? (ZHL ? `里面有 ${e.inside.length} 种成分` : `${e.inside.length} ingredients inside`) : (ZHL ? '食物来源' : 'Find it in');
   $('i-points').innerHTML = e.points.map(p => `<li>${p}</li>`).join('');
   // FitLine lessons list everything inside; the cartoon itself only has room for three foods
   $('i-foods').innerHTML = e.inside ? e.inside.map(([em, en, zh]) => `<span>${em} ${ZHL ? zh : en}</span>`).join('')

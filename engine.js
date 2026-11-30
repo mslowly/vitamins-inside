@@ -406,10 +406,11 @@ export function createPlayer(ui) {
     const surface = fx === 'skin' || fx === 'immune' || fx === 'eyes' || fx === 'sleep' || fx === 'brain';
     xrayFrames = surface ? [[0, 0], [3.6, 0], [4.2, 1], [6.2, 1], [6.9, 0]] : [[0, 0], [3.6, 0], [4.2, 1], [10.4, 1], [11.1, 0]];
     const zh = ep.lang === 'zh';
-    captions = [[.2, ep.title.toUpperCase()], [1.9, zh ? '好吃！' : 'YUM!'], [3.7, zh ? '进入身体' : 'INSIDE'], [6.6, ep.captionTarget], [11.3, ep.captionEnd], [13, '']];
+    captions = [[.2, ep.title.toUpperCase()], [1.9, ep.inside ? (zh ? `${ep.inside.length} 种成分！` : `${ep.inside.length} INGREDIENTS!`) : (zh ? '好吃！' : 'YUM!')], [3.7, zh ? '进入身体' : 'INSIDE'], [6.6, ep.captionTarget], [11.3, ep.captionEnd], [13, '']];
     endcard.querySelector('[data-title]').textContent = ep.title;
     endcard.querySelector('[data-area]').textContent = ep.areaLabel || ep.area;
-    endcard.querySelector('[data-foods]').textContent = ep.foodEmoji.join('  ');
+    endcard.querySelector('[data-foods]').textContent = ep.inside ? ep.inside.map(x => x[0]).join(' ') : ep.foodEmoji.join('  ');
+    endcard.classList.toggle('many', !!ep.inside && ep.inside.length > 6);
     lastCaption = null;
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     fetchVoice();
