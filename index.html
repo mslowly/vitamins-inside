@@ -287,9 +287,11 @@
 </footer>
 
 <script type="module">
-import { createPlayer } from './engine.js?v=tcm1';
-import { EPISODES, AREAS } from './episodes.js?v=tcm1';
-import { ZH, AREAS_ZH } from './episodes-zh.js?v=tcm1';
+import { createPlayer } from './engine.js?v=live1';
+import { EPISODES, AREAS } from './episodes.js?v=live1';
+import { createOrbi } from './orbi.js';
+import { ORBI } from './orbi-lines.js';
+import { ZH, AREAS_ZH } from './episodes-zh.js?v=live1';
 
 // ---------- language ----------
 const ZHL = document.documentElement.dataset.lang === 'zh';
@@ -322,6 +324,13 @@ EPISODES.forEach(e => {
   e.sources = e.sources.map(s => ({ url: s.url, label: s.url === 'routine.html' ? '我的日常：FitLine 饮品' : /^Health Canada licence/.test(s.label) ? s.label.replace('Health Canada licence', '加拿大卫生部许可')
     : /NCCIH/.test(s.label) ? `美国国家补充与综合健康中心：${z.t}` : `美国国立卫生研究院资料：${z.t}` }));
 });
+// Orbi · 星宝 sits in the top-left corner of the video and talks with the grandma (lines and timing: orbi-lines.js, made by tools/orbi_timing.py)
+for (const e of EPISODES) { const o = ORBI[e.id]; if (!o) continue; const ol = ZHL ? o.zh : o.en; e.orbi = ol.lines.length ? ol.lines : null; e.voice = ol.g || e.voice.map((v, i) => [ol.t[i], v[1]]); e.duration = ol.d; e.warp = ol.w; }
+const orbiHost = createOrbi({ parent: document.getElementById('stage'), size: 96 });
+Object.assign(orbiHost.el.style, { left: '8px', top: '8px' });
+// In FitLine lessons Orbi only says Orbi-ding! and then steps away (Orbi never presents products)
+let orbiHideTimer = 0;
+const showOrbiFor = e => { clearTimeout(orbiHideTimer); orbiHost.el.style.display = ''; };
 const areaName = a => ZHL ? (AREAS_ZH[a] || a) : a;
 let wasToday = false;
 document.querySelectorAll('.langsw button').forEach(b => {
@@ -335,7 +344,7 @@ document.querySelectorAll('.langsw button').forEach(b => {
 });
 
 const $ = id => document.getElementById(id);
-const player = createPlayer({ stage: $('stage'), caption: $('caption'), endcard: $('endcard'), playBtn: $('play'), scrub: $('scrub'), time: $('time'), loading: $('loading') });
+const player = createPlayer({ stage: $('stage'), caption: $('caption'), endcard: $('endcard'), playBtn: $('play'), scrub: $('scrub'), time: $('time'), loading: $('loading') , orbiRate: 1.12, packDirs: { en: 'voicepacks-gr', zh: 'voicepacks-gr-zh' }, onOrbi: (t, key) => { clearTimeout(orbiHideTimer); orbiHost.el.style.display = ''; orbiHost.say(t, 2400); orbiHost.glow(EPISODES[current]?.color || '#9fd8ff'); if (key === 'common:1') orbiHost.wave(); if (EPISODES[current]?.product) orbiHideTimer = setTimeout(() => { orbiHost.el.style.display = 'none'; }, 2600); }});
 window.player = player;
 
 // Sound: phones only allow speech after the first tap anywhere on the page.
@@ -374,7 +383,7 @@ const KINDS = ['Vitamins', 'Minerals', 'Other', 'TCM', 'FitLine'];
 function show(i, autoplay = true, isTodayPick = false) {
   current = (i + EPISODES.length) % EPISODES.length;
   const e = EPISODES[current];
-  player.load(e);
+  player.load(e); showOrbiFor(e);
   wasToday = isTodayPick;
   $('i-ep').textContent = isTodayPick
     ? `${ZHL ? '今日课程' : "Today's lesson"} · ${new Date().toLocaleDateString(ZHL ? 'zh-CN' : 'en-CA', { weekday: 'long', month: 'long', day: 'numeric' })}`
