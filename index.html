@@ -287,9 +287,9 @@
 </footer>
 
 <script type="module">
-import { createPlayer } from './engine.js?v=fl9';
-import { EPISODES, AREAS } from './episodes.js?v=fl9';
-import { ZH, AREAS_ZH } from './episodes-zh.js?v=fl9';
+import { createPlayer } from './engine.js?v=tcm1';
+import { EPISODES, AREAS } from './episodes.js?v=tcm1';
+import { ZH, AREAS_ZH } from './episodes-zh.js?v=tcm1';
 
 // ---------- language ----------
 const ZHL = document.documentElement.dataset.lang === 'zh';
@@ -368,8 +368,8 @@ const searchText = e => [e.title, e.title.replace(/\s/g, ''), e.titleEn, e.short
 const PLANNED = [];  // all planned lessons are done; add ideas here as ['Title', 'Area']
 // what kind of nutrient each lesson is about (for the Vitamins / Minerals filter)
 const MINERALS = new Set(['calcium', 'iron', 'magnesium', 'zinc', 'selenium', 'iodine', 'copper', 'manganese', 'chromium', 'phosphorus', 'potassium', 'silica']);
-const kindOf = e => e.product ? 'FitLine' : MINERALS.has(e.id) ? 'Minerals' : (e.id.startsWith('vitamin-') || e.id === 'folate' || e.id === 'biotin') ? 'Vitamins' : 'Other';
-const KINDS = ['Vitamins', 'Minerals', 'Other', 'FitLine'];
+const kindOf = e => e.product ? 'FitLine' : e.tcm ? 'TCM' : MINERALS.has(e.id) ? 'Minerals' : (e.id.startsWith('vitamin-') || e.id === 'folate' || e.id === 'biotin') ? 'Vitamins' : 'Other';
+const KINDS = ['Vitamins', 'Minerals', 'Other', 'TCM', 'FitLine'];
 
 function show(i, autoplay = true, isTodayPick = false) {
   current = (i + EPISODES.length) % EPISODES.length;
@@ -401,7 +401,7 @@ function show(i, autoplay = true, isTodayPick = false) {
 }
 
 const CHIP_COLORS = {
-  All: '#3d342c', Vitamins: '#ff7a1a', Minerals: '#1f9bb3', Other: '#5aa646', FitLine: '#d2435a',
+  All: '#3d342c', Vitamins: '#ff7a1a', Minerals: '#1f9bb3', Other: '#5aa646', FitLine: '#d2435a', TCM: '#8d5a2b',
   Eyes: '#f08a24', Energy: '#e6a100', Blood: '#e0344a', Heart: '#ff4d8d', Immune: '#2bb3cc', Bones: '#7d8fa3',
   Antioxidant: '#8e6cff', Muscles: '#3f7bea', Skin: '#f2709c', Thyroid: '#3b97d3', Gut: '#3fb878', Liver: '#d4553d',
   Joints: '#e09a00', Calm: '#7e57c2', Brain: '#a8b51f' };
