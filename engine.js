@@ -414,14 +414,24 @@ export function createPlayer(ui) {
     lastCaption = null;
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     fetchVoice();
+    scrub.max = ep.duration || DURATION;
     seek(0);
   }
 
   // ---------- render ----------
   const tmp = new THREE.Vector3();
   let lastCaption = null;
+  // ep.warp = [[voiceTime, cartoonTime], ...]: when a lesson's voices are spread out (Orbi's greeting and question),
+  // the cartoon slows down so each scene starts as the grandma starts talking about it
+  function warpT(t) {
+    const w = ep && ep.warp; if (!w) return t;
+    for (let i = 1; i < w.length; i++) if (t <= w[i][0]) { const [a0, b0] = w[i - 1], [a1, b1] = w[i]; return b0 + (b1 - b0) * (t - a0) / (a1 - a0 || 1); }
+    return w[w.length - 1][1];
+  }
   function render(t) {
     if (!ep) return;
+    const tv = t;  // voice time (the slider and timer); t below is cartoon time
+    t = warpT(t);
     const fx = ep.effect;
     const c = kf(t, camFrames);
     camera.position.set(c[0], c[1], c[2]); camera.lookAt(c[3], c[4], c[5]);
@@ -623,7 +633,7 @@ export function createPlayer(ui) {
       lastCaption = cap;
     }
     endcard.classList.toggle('show', t >= 13);
-    scrub.value = t; time.textContent = t.toFixed(1) + 's';
+    scrub.value = tv; time.textContent = tv.toFixed(1) + 's';
     composer.render();
   }
 
@@ -665,7 +675,8 @@ export function createPlayer(ui) {
   const packs = new Map();
   let pack = null;
   // Chinese lessons use voicepacks-zh/ (the device's Chinese voice reads them until those exist)
-  const packDir = () => document.documentElement.lang.startsWith('zh') ? 'voicepacks-zh' : 'voicepacks';
+  // ui.packDirs = { en, zh } lets a test page use other voices (e.g. the new grandma) without touching the live ones
+  const packDir = () => document.documentElement.lang.startsWith('zh') ? (ui.packDirs?.zh || 'voicepacks-zh') : (ui.packDirs?.en || 'voicepacks');
   function loadPack(id) {
     // packs embedded in the page (claude.ai preview) come first; a real website fetches them one by one
     if (!packs.has(id)) packs.set(id, packDir() === 'voicepacks' && window.__PACKS && window.__PACKS[id] ? Promise.resolve(window.__PACKS[id])
@@ -673,9 +684,39 @@ export function createPlayer(ui) {
     return packs.get(id);
   }
   function fetchVoice() {
-    pack = null;
+    pack = null; orbiPack = null;
     const id = ep.id;
     loadPack(id).then(p => { if (ep && ep.id === id) pack = p; });
+    if (ep.orbi) { loadPack(id + '-orbi').then(p => { if (ep && ep.id === id) orbiPack = p; }); loadPack('orbi-common').then(p => { commonPack = p; }); }
+  }
+  // Orbi · 星宝, the little student beside the grandma: its own lines (ep.orbi), its own voice pack (<id>-orbi.json)
+  // and its own audio element, so it never cuts the grandma off. ui.onOrbi shows its speech bubble.
+  let orbiPack = null, commonPack = null;  // commonPack: lines every lesson shares, like the Orbi-ding! greeting
+  const orbiEl = new Audio(); orbiEl.preload = 'auto';
+  // an Orbi line is [time, text, key]; key 'common:1' is the shared Orbi-ding! greeting, followed by Orbi's bell
+  function cueOrbi(i, text, key) {
+    ui.onOrbi?.(text, key);
+    const common = key && key.startsWith('common:');
+    const src = common ? commonPack && commonPack[key.slice(7)] : orbiPack && orbiPack[key || String(i + 1)];
+    if (!soundOn || !unlocked) return;
+    orbiEl.onended = common ? () => { orbiEl.onended = null; chime(); } : null;
+    // ui.orbiRate: Orbi talks a little quicker than its recordings (Margaret asked for about 12% faster); pitch stays the same
+    if (src) { orbiEl.src = src; orbiEl.currentTime = 0; orbiEl.preservesPitch = true; orbiEl.defaultPlaybackRate = orbiEl.playbackRate = ui.orbiRate || 1; orbiEl.play().catch(() => {}); }
+    else if (canSpeak) { const u = new SpeechSynthesisUtterance(text); if (voice) u.voice = voice; u.lang = voice?.lang || 'en-US'; u.pitch = 1.6; u.rate = ui.orbiRate || 1; speechSynthesis.speak(u); if (common) setTimeout(chime, 1200); }
+  }
+  // Orbi's bell: two soft notes made in the browser (no file), the same as in 内经小课
+  let actx = null;
+  function chime() {
+    if (!soundOn || !unlocked) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
+      [[1568, 0], [2093, .12]].forEach(([f, d]) => {
+        const o = actx.createOscillator(), g = actx.createGain(), at = actx.currentTime + d;
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.16, at + .01); g.gain.exponentialRampToValueAtTime(.001, at + 1.2);
+        o.connect(g); g.connect(actx.destination); o.start(at); o.stop(at + 1.3);
+      });
+    } catch (e) {}
   }
   function cue(i, text) {
     const src = pack && pack[String(i + 1)];
@@ -684,31 +725,36 @@ export function createPlayer(ui) {
       voiceEl.play().catch(() => say(text));
     } else say(text);
   }
-  function hush() { if (canSpeak) speechSynthesis.cancel(); voiceEl.pause(); }
+  function hush() { if (canSpeak) speechSynthesis.cancel(); voiceEl.pause(); orbiEl.pause(); }
   // phones only allow speech after a tap; call this from a tap handler
   function unlock() {
     if (unlocked) return;
     unlocked = true;
     voiceEl.muted = true; voiceEl.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA='; voiceEl.play().catch(() => {}).finally(() => { voiceEl.pause(); voiceEl.muted = false; });
+    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {}
+    orbiEl.muted = true; orbiEl.src = voiceEl.src; orbiEl.play().catch(() => {}).finally(() => { orbiEl.pause(); orbiEl.muted = false; });
     if (canSpeak) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
   }
   function setSound(on) { soundOn = on; if (!on) hush(); }
 
   let t = 0, playing = false, last = null;
   const ZHB = document.documentElement.lang.startsWith('zh');
-  const setBtn = () => playBtn.textContent = playing ? (ZHB ? '❚❚ 暂停' : '❚❚ Pause') : (t >= DURATION ? (ZHB ? '↺ 重播' : '↺ Replay') : (ZHB ? '▶ 播放' : '▶ Play'));
+  // a lesson may run a little longer than the cartoon (ep.duration) so the last voice line can finish over the end card
+  const dur = () => ep?.duration || DURATION;
+  const setBtn = () => playBtn.textContent = playing ? (ZHB ? '❚❚ 暂停' : '❚❚ Pause') : (t >= dur() ? (ZHB ? '↺ 重播' : '↺ Replay') : (ZHB ? '▶ 播放' : '▶ Play'));
   function loop(ts) {
     if (playing && last !== null) {
       const prev = t;
       t += Math.min(.1, (ts - last) / 1000);
       (ep?.voice || []).forEach(([ct, text], i) => { if (prev < ct && t >= ct) cue(i, text); });
-      if (t >= DURATION) { t = DURATION; playing = false; setBtn(); }
+      (ep?.orbi || []).forEach(([ct, text, key], i) => { if (prev < ct && t >= ct) cueOrbi(i, text, key); });
+      if (t >= dur()) { t = dur(); playing = false; setBtn(); }
     }
     last = ts;
     render(t);
     requestAnimationFrame(loop);
   }
-  function play() { if (t >= DURATION) t = 0; hush(); playing = true; setBtn(); }
+  function play() { if (t >= dur()) t = 0; hush(); playing = true; setBtn(); }
   function pause() { playing = false; hush(); setBtn(); }
   function seek(v) { t = v; playing = false; hush(); setBtn(); render(t); }
   playBtn.onclick = () => { unlock(); playing ? pause() : play(); };
