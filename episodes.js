@@ -1148,4 +1148,14 @@ export const EPISODES = [
     points: ["Traditionally used in Chinese Medicine to tonify the kidney, replenish qi, and promote the production of body fluids."],
     sources: [{ label: "Health Canada licence 80037593", url: HC('80037593') }],
   },
+  {
+    id: 'tcm-chrysanthemum',
+    voice: [[0.3, "Chrysanthemum. A little flower made into tea."], [6.6, "In Chinese medicine, it is used to help improve eyesight."], [11.4, "Clear view!"]],
+    tcm: true, num: 113, title: "Chrysanthemum", short: "Chr", shortLen: 3, color: '#f2b705', emoji: '🌼', area: 'Eyes',
+    effect: 'eyes', captionTarget: "BRIGHT EYES", captionEnd: "CLEAR VIEW!",
+    foods: ["flower"], foodEmoji: ["🌼"], foodNames: ["Chrysanthemum flowers"],
+    plain: "Chrysanthemum (Chrysanthemum morifolium), called ju hua in Chinese, is a little flower often enjoyed as a tea.",
+    points: ["Used in Traditional Chinese Medicine to dispel wind-heat, pacify hyperactivity of the liver and improve eyesight."],
+    sources: [{ label: 'Health Canada licence 80036303', url: HC('80036303') }],
+  },
 ];
