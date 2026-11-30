@@ -911,10 +911,10 @@ export const EPISODES = [
   {
     id: 'fitline-activize',
     voice: [[0.3, "FitLine Activize, or Little Red. A berry drink with B vitamins."], [6.6, "It helps your body with energy metabolism."], [11.4, "Power up!"]],
-    product: true, num: 91, title: "FitLine Activize", short: "Activize", shortLen: 5, color: '#d2435a', emoji: '⚡', area: 'Energy',
+    product: true, flush: true, num: 91, title: "FitLine Activize", short: "Activize", shortLen: 5, color: '#d2435a', emoji: '⚡', area: 'Energy',
     effect: 'energy', captionTarget: "ENERGY", captionEnd: "POWER UP!",
     foods: ["beet", "gingerroot", "berries"], foodEmoji: ["🟣", "🫚", "🫐"], foodNames: ["Beetroot", "Ginger", "Blackcurrant flavour"],
-    plain: "Activize Oxyplus is a blackcurrant-flavoured FitLine morning drink, nicknamed Little Red. It has B vitamins, vitamin C, beetroot and guarana, with a little caffeine (10 mg per serving).",
+    plain: "Activize Oxyplus is a blackcurrant-flavoured FitLine morning drink, nicknamed Little Red. It has B vitamins, vitamin C, beetroot and guarana, with a little caffeine (10 mg per serving). Some people feel a short, warm red flush on the face and chest after drinking it. This can come from niacin (vitamin B3) and usually passes in a few minutes. If you are unsure, ask your pharmacist.",
     points: ["Helps in energy metabolism.", "Helps in energy production.", "Source of antioxidants."],
     sources: [{ label: 'Health Canada licence 80122822', url: HC('80122822') }, { label: 'My daily routine: the FitLine drinks', url: 'routine.html' }],
   },

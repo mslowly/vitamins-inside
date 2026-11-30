@@ -95,7 +95,8 @@ export function createPlayer(ui) {
   const skinFace = std('#f5c8a4');
   const dark = std('#2a1d17', { roughness: .2 });
   mesh(new THREE.CapsuleGeometry(.44, .7, 8, 32), topMat, [0, 1.06, 0], [1.05, 1, .78], char);
-  mesh(new THREE.CylinderGeometry(.15, .17, .34, 24), skinBody, [0, 1.86, 0], [1, 1, 1], char);
+  const skinNeck = std('#f3c4a0', { transparent: true });  // own material so it can flush with the face
+  mesh(new THREE.CylinderGeometry(.15, .17, .34, 24), skinNeck, [0, 1.86, 0], [1, 1, 1], char);
   mesh(new THREE.TorusGeometry(.2, .035, 12, 32), std('#1d8597', { transparent: true }), [0, 1.74, 0], [1, 1, .8], char).rotation.x = Math.PI / 2;
   const heartShape = new THREE.Shape();
   heartShape.moveTo(0, -.06); heartShape.bezierCurveTo(-.12, .02, -.07, .12, 0, .06); heartShape.bezierCurveTo(.07, .12, .12, .02, 0, -.06);
@@ -363,6 +364,7 @@ export function createPlayer(ui) {
   const baseCol = new Map(xrayMats.map(m => [m, m.color.clone()]));
   const xrayCol = new THREE.Color('#9fd8ff'), xrayEm = new THREE.Color('#1b4a78');
   const skinGlowCol = new THREE.Color('#ffb98a');
+  const flushCol = new THREE.Color('#ff6f6f'), faceBase = new THREE.Color('#f5c8a4');
 
   // ---------- episode state ----------
   let ep = null, epColor = new THREE.Color('#ffb347');
@@ -560,6 +562,10 @@ export function createPlayer(ui) {
     const sAmt = fx === 'skin' ? amt : 0;
     skinFace.emissive.copy(skinGlowCol).multiplyScalar(sAmt * .35 * pulse);
     if (fx === 'skin') { skinBody.emissive.copy(skinGlowCol).multiplyScalar(sAmt * .35 * pulse); }
+    // warm red flush on face and neck (lessons with flush: true, e.g. the niacin in Activize)
+    const fl = ep.flush ? kf(t, [[0, 0], [7, 0], [8.2, 1], [14.6, 1], [15.6, 0]]) : 0;
+    skinFace.color.copy(faceBase).lerp(flushCol, fl * .75);
+    if (fl > 0) { skinFace.emissive.copy(flushCol).multiplyScalar(fl * .22); skinNeck.color.lerp(flushCol, fl * .7); }
     // immune bubble + bouncing germs
     const iAmt = fx === 'immune' ? amt : 0;
     bubble.visible = iAmt > .01;
