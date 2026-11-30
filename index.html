@@ -286,9 +286,9 @@
 </footer>
 
 <script type="module">
-import { createPlayer } from './engine.js?v=fl6';
-import { EPISODES, AREAS } from './episodes.js?v=fl6';
-import { ZH, AREAS_ZH } from './episodes-zh.js?v=fl6';
+import { createPlayer } from './engine.js?v=fl7';
+import { EPISODES, AREAS } from './episodes.js?v=fl7';
+import { ZH, AREAS_ZH } from './episodes-zh.js?v=fl7';
 
 // ---------- language ----------
 const ZHL = document.documentElement.dataset.lang === 'zh';
@@ -363,7 +363,7 @@ const AREA_WORDS = {
   _zh: { Calm: '睡眠 失眠 放松 压力 平静 睡觉', Gut: '消化 胃 肚子 肠道 肠胃', Heart: '心脏 心血管 循环', Brain: '大脑 记忆 专注 思考',
     Joints: '关节 膝盖', Energy: '能量 疲劳 累 精力', Immune: '免疫 抵抗力', Bones: '骨骼 骨头 牙齿', Skin: '皮肤 头发 指甲 美容',
     Eyes: '眼睛 视力', Blood: '血液 贫血', Liver: '肝脏 肝', Thyroid: '甲状腺', Antioxidant: '抗氧化', Muscles: '肌肉 力量 运动 健身' } };
-const searchText = e => [e.title, e.title.replace(/\s/g, ''), e.titleEn, e.short, e.area, e.areaLabel, AREA_WORDS[e.area] || '', AREA_WORDS._zh[e.area] || '', e.searchEn || '', kindOf(e), areaName(kindOf(e)), e.plain, ...e.foodNames, e.captionTarget, e.id.replace(/-/g, ' ')].join(' ').toLowerCase();
+const searchText = e => [e.title, e.title.replace(/\s/g, ''), e.titleEn, e.short, e.area, e.areaLabel, AREA_WORDS[e.area] || '', AREA_WORDS._zh[e.area] || '', e.searchEn || '', (e.inside || []).map(x => x[1] + ' ' + x[2]).join(' '), kindOf(e), areaName(kindOf(e)), e.plain, ...e.foodNames, e.captionTarget, e.id.replace(/-/g, ' ')].join(' ').toLowerCase();
 const PLANNED = [];  // all planned lessons are done; add ideas here as ['Title', 'Area']
 // what kind of nutrient each lesson is about (for the Vitamins / Minerals filter)
 const MINERALS = new Set(['calcium', 'iron', 'magnesium', 'zinc', 'selenium', 'iodine', 'copper', 'manganese', 'chromium', 'phosphorus', 'potassium', 'silica']);
@@ -390,7 +390,9 @@ function show(i, autoplay = true, isTodayPick = false) {
   $('t-findin').textContent = e.product ? (ZHL ? '里面有什么' : "What's inside") : (ZHL ? '哪些食物里有' : 'Find it in');
   $('t-findin2').textContent = e.product ? (ZHL ? '里面有什么' : "What's inside") : (ZHL ? '食物来源' : 'Find it in');
   $('i-points').innerHTML = e.points.map(p => `<li>${p}</li>`).join('');
-  $('i-foods').innerHTML = e.foodNames.map((n, k) => `<span>${e.foodEmoji[k]} ${n}</span>`).join('');
+  // FitLine lessons list everything inside; the cartoon itself only has room for three foods
+  $('i-foods').innerHTML = e.inside ? e.inside.map(([em, en, zh]) => `<span>${em} ${ZHL ? zh : en}</span>`).join('')
+    : e.foodNames.map((n, k) => `<span>${e.foodEmoji[k]} ${n}</span>`).join('');
   $('more').open = false;
   $('i-sources').innerHTML = e.sources.map(s => s.url === 'routine.html' ? `<a href="routine.html">${s.label} →</a>` : `<a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a>`).join('');
   document.querySelectorAll('.card[data-i]').forEach(c => c.classList.toggle('now', +c.dataset.i === current));
